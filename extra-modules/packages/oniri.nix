@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
 	pname = "oniri";
-	version = "1.3.10";
+	version = "1.3.11";
 
 	src = fetchFromGitHub {
 		owner = "Antiz96";
 		repo = "oniri";
 		tag = "v${finalAttrs.version}";
-		hash = "sha256-PQq9arUMHXg/wtbcZdA7M9BhPvddK1DcK/4433m+NVs=";
+		hash = "sha256-cFyjLzpSJ5FqH5Y0j5jK1ajUJEs8Gm5dqzoDN0fEKaE=";
 	};
 
-	cargoHash = "sha256-BG6yfBRSN9qL+9QbXA5UHSsXRlJnJY9dAzqdd98lTmw=";
+	cargoHash = "sha256-ekE7PW5fXRS538qVxi97F+nbjBPQ+bmymYNMkB3hc10=";
 
 	nativeBuildInputs = [
 		installShellFiles
