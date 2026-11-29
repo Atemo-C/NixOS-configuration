@@ -6,53 +6,9 @@ Wallpaper by **Mikael Gustafsson**.
 <details>
 <summary><h3>Click here to see the monthly changelog (DD/MM/YYYY)</h3></summary>
 
-### 25/10/2026
-- Updated `oniri` to `1.3.10`.
-- `oniri` is now packaged as a standard Nix package [here](./extra-modules/packages/oniri.nix).
-- `boot.initrd.verbsoe` no longer has an effect, and has been removed.
-- Removed the `vintagestory` package override.
-
-### 22/10/2026
-- Updated various avahi options to fit the new names.
-(Waiting for an upcoming NixOS update to apply these)
-
-### 21/10/2026
-- `noctalia` has been updated in `nixos-unstable-small`.
-
-### 19/10/2026
-- `rpcs3` is enabled again.
-- `steam` now launches much more rapidly with a workaround found [in this issue](https://github.com/ValveSoftware/steam-for-linux/issues/9966).
-- Updated `oniri` to `1.3.8`.
-- Updated `noctalia-greeter` to `1.7.0` until it gets merged into `nixos-unstable-small`.
-- Updated `noctalia` shell's configuration file.
-
-### 16/10/2026
-- Updated `oniri` to `1.3.7`.
-
-### 14/10/2026
-- Updated `oniri` to `1.3.6`.
-- `mpv` now uses the `ffmpeg-full` package.
-- Fixed some duplicate `pkgs.lib.getBin`.
-- Added the `-hide_banner` command-line option to `ffplay` and `ffprobe` by default with FISH shell abbreviations.
-
-### 04/10/2026
-- Tweaked the NixOS channel section slightly.
-
-### 03/10/2026
-- Fixed some spelling mistakes in the README.
-
-### 02/10/2026
-- Passwordless synchronization between the Noctalia shell and the Noctalia Greeter has been updated to use the new NixOS option.
-
-### 01/10/2026
-- The user is now added to the `networkmanager` group.
-- The profile for the `hp-250-g6` has been completed.
-- The `bluetooth.nix` module is now even simpler.
-- The profile for the `r7-pc` has been updated.
-- Updated the file tree in the README.
-- Same fade animation for the wallpaper and lockscreen.
-- Disabled event sounds in the Noctalia shell.
-- Tweaked system requirements.
+### 29/11/2026
+- Updated `oniri` to `1.3.11`.
+- Updated `avahi` options.
 
 </details>
 
