@@ -19,24 +19,24 @@
 	systemd.services.NetworkManager-wait-online.enable = false;
 
 	services.avahi = {
-		# Whether to enable the Avahi daemon.
+		# Enable the Avahi daemon.
 		enable = true;
 
-		# Whether to enable the mDNS NSS plug-in for IPv4.
+		# Enable the mDNS NSS plug-in for IPv4.
 		nssmdns4 = true;
 
-		# Whether to open the firewall for UDP port 5353.
+		# Open the firewall for UDP port 5353.
 		openFirewall = true;
 
-		publish = {
-			# Whether to allow publishing in general.
-			enable = true;
+		settings.publish = {
+			# Whether to disable publishing in general.
+			disable-publishing = false;
 
 			# Whether to register mDNS address records for all local IP addresses.
-			addresses = true;
+			publish-addresses = true;
 
 			# Whether to register a service of type "_workstation_tcp" on the local LAN.
-			workstation = true;
+			publish-workstation = true;
 		};
 	};
 
