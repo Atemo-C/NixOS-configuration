@@ -21,17 +21,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
 	nativeBuildInputs = [
 		installShellFiles
-		scdoc
 	];
 
 	postInstall = ''
-		scdoc < doc/man/oniri.1.scd > oniri.1
+		$out/bin/oniri manual > oniri.1
 		installManPage oniri.1
 
+		$out/bin/oniri completion bash > oniri.bash
+		$out/bin/oniri completion fish > oniri.fish
+		$out/bin/oniri completion zsh > oniri.zsh
+
 		installShellCompletion \
-			--bash res/completions/oniri.bash \
-			--fish res/completions/oniri.fish \
-			--zsh res/completions/oniri.zsh
+			--bash oniri.bash \
+			--fish oniri.fish \
+			--zsh oniri.zsh
 	'';
 
 	meta = {
