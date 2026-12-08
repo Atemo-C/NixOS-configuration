@@ -6,9 +6,8 @@ Wallpaper by **Mikael Gustafsson**.
 <details>
 <summary><h3>Click here to see the monthly changelog (DD/MM/YYYY)</h3></summary>
 
-### 29/11/2026
-- Updated `oniri` to `1.3.11`.
-- Updated `avahi` options.
+### 08/12/2026
+- `rpcs3` now has a proper `programs` option upstream, so the manual tweaks for it have been removed.
 
 </details>
 
