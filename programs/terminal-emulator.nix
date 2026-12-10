@@ -3,6 +3,9 @@
 		# Whether to enable the Foot terminal emulator.
 		enable = true;
 
+		# Whether to enable starting the foot server via xdg-autostart.
+		xdg.serverAutostart = true;
+
 		# Foot's settings.
 		settings = {
 			# Use the default monospace font with a custom size.
