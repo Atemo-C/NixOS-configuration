@@ -1,4 +1,2 @@
 // Programs to automatically start with Niri.
-spawn-sh-at-startup "foot --server"
-spawn-sh-at-startup "thunar --daemon"
 spawn-sh-at-startup "oniri --tiling-layout"
