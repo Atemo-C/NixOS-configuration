@@ -2,6 +2,7 @@
 application/json=micro.desktop
 applications/pdf=org.gnome.Papers.desktop
 application/vnd.adobe.flash.movie=rs.ruffle.Ruffle.desktop
+application/vnd.efi.iso=xfburn.desktop;
 application/xml=micro.desktop
 application/x-modrinth-modpack+zip=org.prismlauncher.PrismLauncher.desktop
 application/x-xz-compressed-tar=org.gnome.FileRoller.desktop
@@ -17,7 +18,7 @@ image/png=pix.desktop
 image/svg+xml=pix.desktop
 image/webp=pix.desktop
 image/x-panasonic-rw2=pix.desktop
-inode/directory=thunar.desktop
+inode/directory=luciole.desktop
 text/css=micro.desktop
 text/html=micro.desktop
 text/plain=micro.desktop
