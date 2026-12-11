@@ -29,6 +29,15 @@
 	# Various input utilities.
 	./input/utilities.nix
 
+	# Avahi configuration.
+	./networking/avahi.nix
+
+	# Blocky boot specialisation.
+	./networking/blocky.nix
+
+	# NetworkManager configuration.
+	./networking/networkmanager.nix
+
 	# Programs to install across the system, arranged by categories.
 	./programs/3d.nix
 	./programs/accessories.nix
@@ -56,9 +65,6 @@
 
 	# Power configuration.
 	./system/power.nix
-
-	# Networking configuration.
-	./system/networking.nix
 
 	# Various Nix-related settings.
 	./system/nix-settings.nix

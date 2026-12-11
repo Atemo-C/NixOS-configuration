@@ -1,50 +1,12 @@
-{ config, lib, ... }: {
-	networking = {
-		networkmanager = {
-			# Whether to manage the network with NetworkManager.
-			enable = true;
-
-			# If Blocky is used, set the DNS (resolv.conf) processing mode to none.
-			dns = lib.mkIf config.services.blocky.enable "none";
-		};
-
-		# If Blocky is used, force requests to be processed locally.
-		nameservers = lib.optional config.services.blocky.enable "127.0.0.1";
-	};
-
-	# Add the user to the `networkmanager` group.
-	users.users.${config.user.name}.extraGroups = [ "networkmanager" ];
-
-	# Whether to wait for the networking to be online during the boot process.
-	systemd.services.NetworkManager-wait-online.enable = false;
-
-	services.avahi = {
-		# Enable the Avahi daemon.
+# Secondary boot specialization with built-in network ad/tracker/malware blocking.
+{ config, lib, ... }: { specialisation.blocky.configuration = {
+	services.blocky = lib.mkIf config.networking.networkmanager.enable {
+		# Enable the Blocky DNS proxy as ad blocker and more.
+		# If you already have something like a Pi-Hole at home, you can disable it.
+		# However, it may be wise to enable it when connecting to outside networks.
+		#
+		# This is why I have decided to make it a boot option instead.
 		enable = true;
-
-		# Enable the mDNS NSS plug-in for IPv4.
-		nssmdns4 = true;
-
-		# Open the firewall for UDP port 5353.
-		openFirewall = true;
-
-		settings.publish = {
-			# Whether to disable publishing in general.
-			disable-publishing = false;
-
-			# Whether to register mDNS address records for all local IP addresses.
-			publish-addresses = true;
-
-			# Whether to register a service of type "_workstation_tcp" on the local LAN.
-			publish-workstation = true;
-		};
-	};
-
-	services.blocky = {
-		# Whether to enable the Blocky DNS proxy as ad blocker and more.
-		# If you already have something like a Pi-Hole configured, you can disable it.
-		# However, it may be wise to enable it when connecting to other networks.
-		enable = false;
 
 		settings = {
 			# DNS port for Blocky to use.
@@ -60,7 +22,8 @@
 			};
 
 			blocking = {
-				# Deny lists. The more are used, the higher the RAM usage is.
+				# Deny lists. The more are used, the higher the RAM usage is,
+				# and the higher the potential for false-positives is.
 				# https://firebog.net/
 				# https://github.com/hagezi/dns-blocklists
 				denylists = {
@@ -123,7 +86,6 @@
 						"https://gitlab.com/quidsup/notrack-blocklists/raw/master/notrack-malware.txt"
 						"https://raw.githubusercontent.com/Spam404/lists/master/main-blacklist.txt"
 						"https://raw.githubusercontent.com/AssoEchap/stalkerware-indicators/master/generated/hosts"
-						"https://urlhaus.abuse.ch/downloads/hostfile/"
 						"https://lists.cyberhost.uk/malware.txt"
 
 						# Firebog (>)
@@ -153,4 +115,14 @@
 			};
 		};
 	};
-}
+
+	# Network settings to apply when Blocky is enabled,
+	# allowing it to work properly.
+	networking = lib.mkIf config.services.blocky.enable {
+		# Set the DNS (resolv.conf) processing mode to none.
+		networkmanager.dns = "none";
+
+		# Force requests to be processed locally.
+		nameservers = [ "127.0.0.1" ];
+	};
+}; }
