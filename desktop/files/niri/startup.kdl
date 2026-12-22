@@ -1,2 +1,2 @@
 // Programs to automatically start with Niri.
-spawn-sh-at-startup "oniri --tiling-layout"
+spawn-sh-at-startup "oniri --tiling-layout --edges-maximizing --reclaim-space"
