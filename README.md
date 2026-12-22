@@ -6,6 +6,9 @@ Wallpaper by **Mikael Gustafsson**.
 <details>
 <summary><h3>Click here to see the monthly changelog (DD/MM/YYYY)</h3></summary>
 
+### 22/12/2026
+- Updated `oniri` to `1.3.12`.
+
 ### 11/12/2026
 - Networking configuration has been split into three separate modules.
 
