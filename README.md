@@ -8,6 +8,8 @@ Wallpaper by **Mikael Gustafsson**.
 
 ### 22/12/2026
 - Updated `oniri` to `1.3.12`.
+- Now using the `--tilling-layout`, `--edges-maximizing`, and `--reclaim-space` options with `oniri`.
+- The struts in `niri` have been set to 0 thanks to the above change.
 
 ### 11/12/2026
 - Networking configuration has been split into three separate modules.
