@@ -8,7 +8,7 @@ enabled = true
 tint_intensity = 0.0
 
 [bar.default]
-background_opacity = 0.79999998211860657
+background_opacity = 0.7999999821186066
 capsule = true
 center = [ "Overview", "workspaces", "wallpaper" ]
 concave_edge_corners = false
@@ -24,7 +24,7 @@ end = [
     "spacer_2",
     "Close_Kill"
 ]
-font_scale = 0.91999998688697815
+font_scale = 0.9199999868869781
 margin_ends = 0
 padding = 0
 panel_overlap = 0
@@ -199,7 +199,7 @@ widget_order = [ "lockscreen-login-box@DP-2", "lockscreen-login-box@DP-1", "lock
         show_weather = true
 
 [notification]
-background_opacity = 0.79999998211860657
+background_opacity = 0.7999999821186066
 
 [osd]
 orientation = "horizontal"
@@ -244,7 +244,7 @@ telemetry_enabled = true
     [shell.screenshot]
     confirm_region = true
     region_border_width = 0.0
-    region_dim_opacity = 0.48999998904764652
+    region_dim_opacity = 0.4899999890476465
     remember_last_region = true
     save_to_file = false
 
@@ -308,11 +308,11 @@ telemetry_enabled = true
     direction = "center"
 
 [theme]
-pure_black_dark = true
-source = "wallpaper"
+community_palette = "Breeze"
+source = "community"
 
     [theme.templates]
-    builtin_ids = [ "niri" ]
+    builtin_ids = [ "luciole", "niri" ]
     enable_community_templates = false
 
 [wallpaper]
