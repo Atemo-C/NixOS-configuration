@@ -6,6 +6,10 @@ Wallpaper by **Mikael Gustafsson**.
 <details>
 <summary><h3>Click here to see the monthly changelog (DD/MM/YYYY)</h3></summary>
 
+### 23/12/2026
+- Changed the programs theme to Breeze Dark.
+- `mediawriter` now respects said theme.
+
 ### 22/12/2026
 - Updated `oniri` to `1.3.12`.
 - Now using the `--tilling-layout`, `--edges-maximizing`, and `--reclaim-space` options with `oniri`.

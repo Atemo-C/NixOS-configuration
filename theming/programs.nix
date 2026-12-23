@@ -1,65 +1,57 @@
-{ config, lib, pkgs, ... }: {
-	cursor = {
-		# Package that provides the cursor theme(s).
-		package = pkgs.bibata-cursors;
+{ config, lib, pkgs, ... }: let
+	# Configuration shortcuts for theming.
+	theme = {
+		# GTK theme name provided by the relevant package.
+		name = "Breeze-Dark";
 
-		# The name of the cursor theme.
-		name = "Bibata-Modern-Ice";
+		# Icon theme provided by the relevant package.
+		icon = "breeze-dark";
 
-		# The size of the cursor.
+		# Cursor theme provided by the relevant package.
+		cursor = "Breeze_Light";
+
+		# Desired cursor size at 1× scale.
 		size = 24;
 	};
-
+in {
 	environment = {
 		systemPackages = with pkgs; [
-			# Unofficial GTK 3 port of libadwaita.
-			adw-gtk3
+			# Breeze GTK theme.
+			kdePackages.breeze-gtk
 
-			# Material-based cursor theme.
-			config.cursor.package
-
-			# Icon theme inspired by material design.
-			flat-remix-icon-theme
-
-			# GTK theming utility.
-			nwg-look
+			# Breeze icon theme.
+			kdePackages.breeze-icons
 		];
 
-		sessionVariables = {
-			# For some reason, some programs refuse to use the dark mode.
-			# This tries to force it.
-			ADW_DEBUG_COLOR_SCHEME = "prefer-dark";
-
-			# Tell Qt programs to use the GTK3 platformtheme.
-			QT_QPA_PLATFORMTHEME = lib.mkIf (!config.qt.enable) "gtk3";
-		};
+		# Link `/run/current-system/sw/share/color-schemes`.
+		pathsToLink = [ "/share/color-schemes" ];
 	};
 
 	programs.dconf = {
-		# Whether to enable dconf.
+		# Enable dconf.
 		enable = true;
 
 		profiles.user.databases = [{ settings = {
 			"org/gnome/desktop/interface" = {
-				# Whether buttons should have icons.
+				# Add icons to buttons.
 				buttons-have-icons = true;
 
 				# Which color mode to prefer.
 				color-scheme = "prefer-dark";
 
 				# Cursor theme to use.
-				cursor-theme = "${config.cursor.name}";
+				cursor-theme = "${theme.cursor}";
 
 				# Cursor size to use.
-				cursor-size = lib.gvariant.mkInt32 config.cursor.size;
+				cursor-size = lib.gvariant.mkInt32 theme.size;
 
 				# Font to use.
 				font-name = "sans";
 
 				# Icon theme to use.
-				icon-theme = "Flat-Remix-Blue-Dark";
+				icon-theme = "${theme.icon}";
 
-				# Whether to automatically hide scrollbars.
+				# Disable overlay scrollbars.
 				overlay-scrolling = false;
 
 				# Toolbar icon size.
@@ -69,42 +61,123 @@
 				toolbar-style = "GTK_TOOLBAR_ICONS";
 			};
 
-			# Whether to show status shapes in buttons.
+			# Show status shapes in buttons.
 			"org/gnome/desktop/a11y/interface" = { show-status-shapes = true; };
 
+			# Remove the close button.
+			"org/gnome/desktop/wm/preferences" = { button-layout = ""; };
+
 			"org/gnome/desktop/sound" = {
-				# Whether to enable event sounds.
+				# Enable event sounds.
 				event-sounds = lib.gvariant.mkBoolean true;
 
-				# Whether to enable input feedback sounds.
+				# Disable input feedback sounds.
 				input-feedback-sounds = lib.gvariant.mkBoolean false;
 			};
 		}; }];
 	};
 
 	qt = {
-		# Whether to enable Qt configuration, including theming.
+		# Enable Qt configuration, including theming.
 		enable = true;
 
-		# Select the style to use for Qt application.
-		style = "kvantum";
+		# Use the Breeze Qt style.
+		style = "breeze";
 
-		# Select the platform theme to use for Qt applications.
-		platformTheme = "qt5ct";
+		# Use the KDE platform theme.
+		platformTheme = "kde";
 	};
 
-	# Link GTK and QT configuration files to the user's home directory.
-	systemd.user.tmpfiles.users.${config.user.name}.rules = [
-		"L %h/.gtkrc-2.0 - - - - /etc/nixos/theming/files/gtkrc-2.0"
-		"L %h/.config/gtk-3.0/settings.ini - - - - /etc/nixos/theming/files/gtk-3.0/settings.ini"
-		"L %h/.config/gtk-4.0/ - - - - /etc/nixos/theming/files/gtk-4.0/"
-		"L %h/.config/xsettingsd/ - - - - /etc/nixos/theming/files/xsettingsd/"
+	environment.etc = {
+		# GTK 2 configuration file.
+		"theming/gtk2.rc".text = ''
+gtk-theme-name="${theme.name}"
+gtk-icon-theme-name="${theme.icon}"
+gtk-font-name="sans 11"
+gtk-cursor-theme-name="${theme.cursor}"
+gtk-cursor-theme-size=${toString theme.size}
+gtk-toolbar-style=GTK_TOOLBAR_ICONS
+gtk-toolbar-icon-size=GTK_ICON_SIZE_LARGE_TOOLBAR
+gtk-button-images=1
+gtk-menu-images=1
+gtk-sound-theme-name="freedesktop"
+gtk-sound-event-sounds=1
+gtk-enable-input-feedback-sounds=0
+gtk-error-bell=0
+gtk-xft-antialias=1
+gtk-xft-hinting=1
+gtk-xft-hintstyle="hintslight"
+gtk-xft-rgba="rgb"
+'';
 
-		"L %h/.config/Kvantum/ - - - - /etc/nixos/theming/files/Kvantum/"
-		"L %h/.config/qt5ct/ - - - - /etc/nixos/theming/files/qt5ct/"
-		"L %h/.config/qt6ct/ - - - - /etc/nixos/theming/files/qt6ct/"
+		# GTK 3 configuration file.
+		"theming/gtk3.ini".text = ''
+[Settings]
+gtk-theme-name=${theme.name}
+gtk-icon-theme-name=${theme.icon}
+gtk-font-name=sans 11
+gtk-cursor-theme-name=${theme.cursor}
+gtk-cursor-theme-size=${toString theme.size}
+gtk-toolbar-style=GTK_TOOLBAR_ICONS
+gtk-toolbar-icon-size=GTK_ICON_SIZE_LARGE_TOOLBAR
+gtk-button-images=1
+gtk-menu-images=1
+gtk-sound-theme-name=freedesktop
+gtk-enable-event-sounds=1
+gtk-enable-input-feedback-sounds=0
+gtk-error-bell=0
+gtk-xft-antialias=1
+gtk-xft-hinting=1
+gtk-xft-hintstyle=hintslight
+gtk-xft-rgba=rgb
+gtk-application-prefer-dark-theme=1
+'';
+
+		# GTK 4 configuration file.
+		"theming/gtk4.ini".text = ''
+[Settings]
+gtk-theme-name=${theme.name}
+gtk-icon-theme-name=${theme.icon}
+gtk-font-name="sans 11"
+gtk-cursor-theme-name=${theme.cursor}
+gtk-cursor-theme-size=${toString theme.size}
+gtk-sound-theme-name=freedesktop
+gtk-application-prefer-dark-theme=1
+'';
+
+		# Xsettingsd configuration file.
+		# Xsettingsd is not run anywhere.
+		# However, I did come across legacy programs that, for some reason,
+		# still look for this file to apply their configuration correctly.
+		# Old software is fun, not.
+		"theming/xsettingsd.conf".text = ''
+Net/ThemeName "${theme.name}"
+Net/IconThemeName "${theme.icon}"
+Gtk/CursorThemeName "${theme.cursor}"
+Net/SoundThemeName "freedesktop"
+Net/EnableEventSounds 1
+Net/EnableInputFeedbackSounds 0
+Xft/Antialias 1
+Xft/Hinting 1
+Xft/HintStyle "hintslight"
+Xft/RGBA "rgb"
+'';
+	};
+
+	# Link theming files to the user's home directory.
+	systemd.user.tmpfiles.users.${config.user.name}.rules = [
+		# Link the Breeze Dark color scheme for Qt programs.
+		"L+ %h/.config/kdeglobals - - - - /run/current-system/sw/share/color-schemes/BreezeDark.colors"
+
+		# Link configuration files for GTK programs.
+		"L+ %h/.gtkrc-2.0 - - - - /etc/theming/gtk2.rc"
+		"L+ %h/.config/gtk-3.0/settings.ini - - - - /etc/theming/gtk3.ini"
+		"L+ %h/.config/gtk-4.0/settings.ini - - - - /etc/theming/gtk4.ini"
+		"L+ %h/.config/gtk-4.0/gtk.css - - - - /run/current-system/sw/share/themes/Breeze-Dark/gtk-4.0/gtk.css"
+		"L+ %h/.config/xsettingsd/xsettingsd.conf - - - - /etc/theming/xsettingsd.conf"
 	];
 
 	# Set the fallback cursor theme.
-	xdg.icons.fallbackCursorThemes = [ "${config.cursor.name}" ];
+	# It is also a nice if hacky way to set the cursor theme almost globally.
+	xdg.icons.fallbackCursorThemes = [ "${theme.cursor}" ];
 }
