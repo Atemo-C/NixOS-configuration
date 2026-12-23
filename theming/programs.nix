@@ -162,12 +162,24 @@ Xft/Hinting 1
 Xft/HintStyle "hintslight"
 Xft/RGBA "rgb"
 '';
+
+		# KDE & Qt configuration file.
+		"theming/kdeglobals".text = ''
+${builtins.readFile "${pkgs.kdePackages.breeze}/share/color-schemes/BreezeDark.colors"}
+
+[General]
+font=Ubuntu Nerd Font,11,-1,5,50,0,0,0,0,0,Regular
+menuFont=Ubuntu Nerd Font,11,-1,5,50,0,0,0,0,0,Regular
+toolBarFont=Ubuntu Nerd Font,11,-1,5,50,0,0,0,0,0,Regular
+smallestReadableFont=Ubuntu Nerd Font,9,-1,5,50,0,0,0,0,0,Regular
+fixed=UbuntuMono Nerd Font,11,-1,5,50,0,0,0,0,0,Regular
+'';
 	};
 
 	# Link theming files to the user's home directory.
 	systemd.user.tmpfiles.users.${config.user.name}.rules = [
 		# Link the Breeze Dark color scheme for Qt programs.
-		"L+ %h/.config/kdeglobals - - - - /run/current-system/sw/share/color-schemes/BreezeDark.colors"
+		"L+ %h/.config/kdeglobals - - - - /etc/theming/kdeglobals"
 
 		# Link configuration files for GTK programs.
 		"L+ %h/.gtkrc-2.0 - - - - /etc/theming/gtk2.rc"
