@@ -1,5 +1,14 @@
 { config, lib, pkgs, ... }: {
 	environment.systemPackages = with pkgs; [
+		# File manager.
+		luciole
+
+		# Library for image loading and manipulation.
+		gdk-pixbuf # < For the Luciole file manager.
+
+		# Unprivileged sandboxing tool.
+		bubblewrap # < For the Luciole file manager.
+
 		# Simple, fast and user-friendly alternative to find.
 		fd
 
@@ -62,7 +71,7 @@
 		xfsdump
 		xfsprogs
 
-		# Thumbnailing for Krita within Thunar.
+		# Thumbnailing for Krita within certain file managers.
 		# https://github.com/NixOS/nixpkgs/issues/287003
 		(pkgs.writeTextFile {
 			name = "krita-thumbnails";
@@ -75,7 +84,7 @@
 			destination = "/share/thumbnailers/kra.thumbnailer";
 	})
 
-		# Thumbnailing for audio files within Thunar.
+		# Thumbnailing for audio files within certain file managers.
 		(pkgs.writeTextFile {
 			name = "audio-thumbnails";
 			text = ''
@@ -88,112 +97,88 @@
 		})
 	];
 
-	programs = {
-		thunar = {
-			# Whether to enable the Thunar file manager.
-			enable = true;
+	# Shell abbreviations for simple file management operations.
+	programs.fish.shellAbbrs = lib.mkIf (lib.elem pkgs.lsd config.environment.systemPackages) rec {
+		# List.
+		l = "lsd --group-dirs first";
+		list = l;
 
-			# Thunar plugins to install.
-			plugins = with pkgs; [
-				# Thunar plugin providing support for Subversion and Git.
-				thunar-vcs-plugin
+		# List all.
+		la = "lsd --group-dirs first -A";
+		list-all = la;
 
-				# Thunar plugin providing file context menus for archives.
-				thunar-archive-plugin
+		# List long.
+		ll = "lsd --group-dirs first -l";
+		list-long = ll;
 
-				# Thunar plugin providing quick folder sharing using Samba without requiring root access.
-#				thunar-shares-plugin
+		# List tree.
+		lt = "lsd --group-dirs first --tree";
+		list-tree = lt;
 
-				# Thunar plugin providing tagging and renaming features for media files.
-				thunar-media-tags-plugin
-			];
-		};
+		# List recursive.
+		lr = "lsd --group-dirs first --recursive";
+		list-recursive = lr;
 
-		# Whether to enable Xfconf, the Xfce configuration storage system.
-		xfconf.enable = lib.mkIf config.programs.thunar.enable true;
+		# List all+long.
+		lal = "lsd --group-dirs first -Al";
+		lla = lal;
+		list-all-long = lal;
+		list-long-all = lal;
 
-		fish.shellAbbrs = lib.mkIf (lib.elem pkgs.lsd config.environment.systemPackages) rec {
-			# List.
-			l = "lsd --group-dirs first";
-			list = l;
+		# List all+tree.
+		lat = "lsd --group-dirs first -A --tree";
+		lta = lat;
+		list-all-tree = lat;
+		list-tree-all = lat;
 
-			# List all.
-			la = "lsd --group-dirs first -A";
-			list-all = la;
+		# List all+recursive.
+		lar = "lsd --group-dirs first -A --recursive";
+		lra = lar;
+		list-all-recursive = lar;
+		list-recursive-all = lar;
 
-			# List long.
-			ll = "lsd --group-dirs first -l";
-			list-long = ll;
+		# List long+tree.
+		llt = "lsd --group-dirs first -l --tree";
+		ltl = llt;
+		list-long-tree = llt;
+		list-tree-long = llt;
 
-			# List tree.
-			lt = "lsd --group-dirs first --tree";
-			list-tree = lt;
+		# List long+recursive.
+		llr = "lsd --group-dirs first -l --recursive";
+		lrl = llr;
+		list-long-recursive = llr;
+		list-recursive-long = llr;
 
-			# List recursive.
-			lr = "lsd --group-dirs first --recursive";
-			list-recursive = lr;
+		# List all+long+tree.
+		lalt = "lsd --group-dirs first -Al --tree";
+		latl = lalt;
+		llta = lalt;
+		llat = lalt;
+		ltla = lalt;
+		ltal = lalt;
+		list-all-long-tree = lalt;
+		list-all-tree-long = lalt;
+		list-long-tree-all = lalt;
+		list-long-all-tree = lalt;
+		list-tree-long-all = lalt;
+		list-tree-all-long = lalt;
 
-			# List all+long.
-			lal = "lsd --group-dirs first -Al";
-			lla = lal;
-			list-all-long = lal;
-			list-long-all = lal;
-
-			# List all+tree.
-			lat = "lsd --group-dirs first -A --tree";
-			lta = lat;
-			list-all-tree = lat;
-			list-tree-all = lat;
-
-			# List all+recursive.
-			lar = "lsd --group-dirs first -A --recursive";
-			lra = lar;
-			list-all-recursive = lar;
-			list-recursive-all = lar;
-
-			# List long+tree.
-			llt = "lsd --group-dirs first -l --tree";
-			ltl = llt;
-			list-long-tree = llt;
-			list-tree-long = llt;
-
-			# List long+recursive.
-			llr = "lsd --group-dirs first -l --recursive";
-			lrl = llr;
-			list-long-recursive = llr;
-			list-recursive-long = llr;
-
-			# List all+long+tree.
-			lalt = "lsd --group-dirs first -Al --tree";
-			latl = lalt;
-			llta = lalt;
-			llat = lalt;
-			ltla = lalt;
-			ltal = lalt;
-			list-all-long-tree = lalt;
-			list-all-tree-long = lalt;
-			list-long-tree-all = lalt;
-			list-long-all-tree = lalt;
-			list-tree-long-all = lalt;
-			list-tree-all-long = lalt;
-
-			# List all+long+recursive.
-			lalr = "lsd --group-dirs first -Al --recursive";
-			larl = lalr;
-			llra = lalr;
-			llar = lalr;
-			lrla = lalr;
-			lral = lalr;
-			list-all-long-recursive = lalr;
-			list-all-recursive-long = lalr;
-			list-long-recursive-all = lalr;
-			list-long-all-recursive = lalr;
-			list-recursive-long-all = lalr;
-			list-recursive-all-long = lalr;
-		};
+		# List all+long+recursive.
+		lalr = "lsd --group-dirs first -Al --recursive";
+		larl = lalr;
+		llra = lalr;
+		llar = lalr;
+		lrla = lalr;
+		lral = lalr;
+		list-all-long-recursive = lalr;
+		list-all-recursive-long = lalr;
+		list-long-recursive-all = lalr;
+		list-long-all-recursive = lalr;
+		list-recursive-long-all = lalr;
+		list-recursive-all-long = lalr;
 	};
 
-	services = lib.mkIf config.programs.thunar.enable {
+	services = {
 		# Whether to enable periodic scrubbing on BTRFS.
 		btrfs.autoScrub.enable = true;
 
@@ -266,9 +251,5 @@ XDG_VIDEOS_DIR="${config.users.users.${config.user.name}.home}/Videos"
 		# LSD configuration file.
 		(lib.optional (lib.elem pkgs.lsd config.environment.systemPackages)
 		"L %h/.config/lsd/config.yaml - - - - /etc/nixos/storage/files/lsd.yaml")
-
-		# Custom actions for Thunar.
-		(lib.optional config.programs.thunar.enable
-		"L %h/.config/Thunar/uca.xml - - - - /etc/nixos/storage/files/thunar-custom-actions.xml")
 	];
 }
