@@ -6,6 +6,9 @@ Wallpaper by **Mikael Gustafsson**.
 <details>
 <summary><h3>Click here to see the monthly changelog (DD/MM/YYYY)</h3></summary>
 
+### 24/12/2026
+- `luciole` now has thumbnailing working.
+
 ### 23/12/2026
 - Changed the programs theme to Breeze Dark.
 - `mediawriter` now respects said theme.
