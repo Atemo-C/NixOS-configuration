@@ -2,8 +2,7 @@
 	lib,
 	rustPlatform,
 	fetchFromGitHub,
-	installShellFiles,
-	scdoc,
+	installShellFiles
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -38,8 +37,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 	'';
 
 	meta = {
-		description = "Automatically maximize th only window of a Niri workspace";
-		hoempage = "https://github.com/Aniz96/oniri";
+		description = "Automatically maximize the only window of a Niri workspace";
+		homepage = "https://github.com/Aniz96/oniri";
 		changelog = "https://github.com/Antiz96/oniri/blob/v${finalAttrs.version}/CHANGELOG.md";
 		license = lib.licenses.gpl3Plus;
 		platforms = lib.platforms.linux;

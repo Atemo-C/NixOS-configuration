@@ -8,6 +8,7 @@ Wallpaper by **Mikael Gustafsson**.
 
 ### 27/12/2026
 - JPEG XL thumbnailer for `luciole` is now working.
+- Minor corrections to the `oniri` package.
 
 ### 24/12/2026
 - `luciole` now has thumbnailing working.
