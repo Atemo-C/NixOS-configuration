@@ -230,8 +230,13 @@
 			openFirewall = false;
 		};
 
-		# Whether to enable the smartd daemon from the smartmontools package.
-		smartd.enable = true;
+		smartd = {
+			# Whether to enable the smartd daemon from the smartmontools package.
+			enable = true;
+
+			# Skip periodic SMART checks when a drive is sleeping or in standby.
+			defaults.autodetected = "-a -n standby,q";
+		};
 
 		# Whether to enable Tumbler, A D-Bus thumbnailer service.
 		tumbler.enable = true;
