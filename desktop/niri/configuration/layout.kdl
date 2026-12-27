@@ -1,3 +1,5 @@
+// Window layout settings.
+// This file originates from `/etc/nixos/desktop/niri/configuration/`.
 layout {
 	// Always center the active window if it is a single column on the screen.
 	always-center-single-column
@@ -37,13 +39,5 @@ layout {
 		place-within-column
 		position "bottom"
 		width 8
-	}
-
-	// Struts to make window borders as minimal as viable.
-	struts {
-		left 0
-		right 0
-		top 0
-		bottom 0
 	}
 }

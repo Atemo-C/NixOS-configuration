@@ -14,11 +14,10 @@
 	# should be imported in your device's `settings.nix` module.
 	./extra-modules/config/gpu-check.nix
 
-	# This module allows setting global theming options across the system.
-	./extra-modules/config/theming.nix
-
-	# This module configures a fully working Niri + Noctalia desktop.
-	./desktop/niri.nix
+	# These modules configure a fully working Niri + Noctalia desktop.
+	./desktop/niri/niri.nix
+	./desktop/noctalia/shell.nix
+	./desktop/noctalia/greeter.nix
 
 	# This module applies your keyboard layout settings globally.
 	# Your keyboard layout should be set in your device's `input.nix` module,

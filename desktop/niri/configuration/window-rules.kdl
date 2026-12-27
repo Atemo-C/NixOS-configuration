@@ -1,7 +1,11 @@
+// Window rules.
+// This file originates from `/etc/nixos/desktop/niri/configuration/`.
+
 // Float the following windows.
 window-rule {
 	match app-id=r#"thunar"# title="Rename*"
 	match app-id=r#"thunar"# title="File Operation Progress"
+	match app-id=r#"xfburn"# title="Xfburn"
 	match app-id=r#"gcolor3"#
 	match app-id=r#"app.xemu.xemu"#
 	match title="Picture-in-Picture"
@@ -16,16 +20,27 @@ window-rule {
 	default-window-height { fixed 920; }
 }
 
+// Float all Qbittorrent windows except for the main one.
+window-rule {
+	match app-id=r#"org.qbittorrent.qBittorrent"#
+	open-floating true
+}
+window-rule {
+	match app-id=r#"org.qbittorrent.qBittorrent"# title="qBittorrent*"
+	open-floating false
+}
+
 // Fullscreen the following windows.
 window-rule {
 	match app-id="Minecraft*" title="Minecraft*"
+	match app-id=r#"Vintage Story"# title="Vintage Story"
 	open-fullscreen true
 }
 
 // Apply VRR to the following windows.
 window-rule {
 	match app-id="Minecraft*" title="Minecraft*"
-	match app-id=r#"Vintage Story"#
+	match app-id=r#"Vintage Story"# title="Vintage Story"
 	match app-id=r#"luanti"#
 	match app-id=r#"gamescope"#
 	variable-refresh-rate true

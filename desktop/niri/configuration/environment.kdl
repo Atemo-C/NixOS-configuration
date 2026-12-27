@@ -1,3 +1,5 @@
+// Environment variables to apply when Niri starts.
+// This file originates from `/etc/nixos/desktop/niri/configuration/`.
 environment {
 	// GTK: Use the Wayland backend if available.
 	GDK_BACKEND "wayland"

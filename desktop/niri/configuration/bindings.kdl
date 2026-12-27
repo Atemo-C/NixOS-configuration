@@ -1,32 +1,32 @@
 binds {
 	// Switch between keyboard layouts.
-	Super+L { spawn-sh "niri msg action switch-layout next"; }
+	Super+L repeat=false { spawn-sh "niri msg action switch-layout next"; }
 
 	// Show a list of important key bindings.
-	Super+H { show-hotkey-overlay; }
+	Super+H repeat=false { show-hotkey-overlay; }
 
-	// Toggle hidding Noctalia's bar.
-	Super+B { spawn-sh "noctalia msg bar-toggle"; }
+	// Toggle hiding Noctalia's bar.
+	Super+B repeat=false { spawn-sh "noctalia msg bar-toggle"; }
 
 	// Focus workspaces (numerical unshifted).
-	Super+Ampersand { focus-workspace 1; }
-	Super+Eacute { focus-workspace 2; }
-	Super+Quotedbl { focus-workspace 3; }
-	Super+Apostrophe { focus-workspace 4; }
-	Super+Parenleft { focus-workspace 5; }
-	Super+Minus { focus-workspace 6; }
-	Super+Egrave { focus-workspace 7; }
-	Super+Underscore { focus-workspace 8; }
+	Super+Ampersand  repeat=false { focus-workspace 1; }
+	Super+Eacute     repeat=false { focus-workspace 2; }
+	Super+Quotedbl   repeat=false { focus-workspace 3; }
+	Super+Apostrophe repeat=false { focus-workspace 4; }
+	Super+Parenleft  repeat=false { focus-workspace 5; }
+	Super+Minus      repeat=false { focus-workspace 6; }
+	Super+Egrave     repeat=false { focus-workspace 7; }
+	Super+Underscore repeat=false { focus-workspace 8; }
 
 	// Focus workspaces (numerical).
-	Super+1 { focus-workspace 1; }
-	Super+2 { focus-workspace 2; }
-	Super+3 { focus-workspace 3; }
-	Super+4 { focus-workspace 4; }
-	Super+5 { focus-workspace 5; }
-	Super+6 { focus-workspace 6; }
-	Super+7 { focus-workspace 7; }
-	Super+8 { focus-workspace 8; }
+	Super+1 repeat=false { focus-workspace 1; }
+	Super+2 repeat=false { focus-workspace 2; }
+	Super+3 repeat=false { focus-workspace 3; }
+	Super+4 repeat=false { focus-workspace 4; }
+	Super+5 repeat=false { focus-workspace 5; }
+	Super+6 repeat=false { focus-workspace 6; }
+	Super+7 repeat=false { focus-workspace 7; }
+	Super+8 repeat=false { focus-workspace 8; }
 
 	// Focus workspace (directional).
 	Super+Page_Up { focus-workspace-up; }
@@ -37,32 +37,32 @@ binds {
 	Super+Alt+WheelScrollUp   cooldown-ms=75 { focus-workspace-up; }
 
 	// Move the active window to a workspace (numerical unshifted).
-	Super+Shift+Ampersand { move-window-to-workspace 1; }
-	Super+Shift+Eacute { move-window-to-workspace 2; }
-	Super+Shift+Quotedbl { move-window-to-workspace 3; }
-	Super+Shift+Apostrophe { move-window-to-workspace 4; }
-	Super+Shift+Parenleft { move-window-to-workspace 5; }
-	Super+Shift+Minus { move-window-to-workspace 6; }
-	Super+Shift+Egrave { move-window-to-workspace 7; }
-	Super+Shift+Underscore { move-window-to-workspace 8; }
+	Super+Shift+Ampersand  repeat=false { move-window-to-workspace 1; }
+	Super+Shift+Eacute     repeat=false { move-window-to-workspace 2; }
+	Super+Shift+Quotedbl   repeat=false { move-window-to-workspace 3; }
+	Super+Shift+Apostrophe repeat=false { move-window-to-workspace 4; }
+	Super+Shift+Parenleft  repeat=false { move-window-to-workspace 5; }
+	Super+Shift+Minus      repeat=false { move-window-to-workspace 6; }
+	Super+Shift+Egrave     repeat=false { move-window-to-workspace 7; }
+	Super+Shift+Underscore repeat=false { move-window-to-workspace 8; }
 
 	// Move the active window to a workspace (numerical).
-	Super+Shift+1 { move-window-to-workspace 1; }
-	Super+Shift+2 { move-window-to-workspace 2; }
-	Super+Shift+3 { move-window-to-workspace 3; }
-	Super+Shift+4 { move-window-to-workspace 4; }
-	Super+Shift+5 { move-window-to-workspace 5; }
-	Super+Shift+6 { move-window-to-workspace 6; }
-	Super+Shift+7 { move-window-to-workspace 7; }
-	Super+Shift+8 { move-window-to-workspace 8; }
+	Super+Shift+1 repeat=false { move-window-to-workspace 1; }
+	Super+Shift+2 repeat=false { move-window-to-workspace 2; }
+	Super+Shift+3 repeat=false { move-window-to-workspace 3; }
+	Super+Shift+4 repeat=false { move-window-to-workspace 4; }
+	Super+Shift+5 repeat=false { move-window-to-workspace 5; }
+	Super+Shift+6 repeat=false { move-window-to-workspace 6; }
+	Super+Shift+7 repeat=false { move-window-to-workspace 7; }
+	Super+Shift+8 repeat=false { move-window-to-workspace 8; }
 
 	// Move the active window to a workspace (directional).
-	Super+Shift+Page_Up { move-window-to-workspace-up; }
-	Super+Shift+Page_Down { move-window-to-workspace-down; }
+	Super+Shift+Page_Up   repeat=false { move-window-to-workspace-up; }
+	Super+Shift+Page_Down repeat=false { move-window-to-workspace-down; }
 
 	// Move the active window to a workspace (directional, scrolling).
-	Super+Alt+Control+WheelScrollDown cooldown-ms=150 { move-window-to-workspace-down; }
-	Super+Alt+Control+WheelScrollUp   cooldown-ms=150 { move-window-to-workspace-up; }
+	Super+Alt+Control+WheelScrollDown cooldown-ms=150 repeat=false { move-window-to-workspace-down; }
+	Super+Alt+Control+WheelScrollUp   cooldown-ms=150 repeat=false { move-window-to-workspace-up; }
 
 	// Window focus switch.
 	Super+Left { focus-column-left; }
@@ -109,43 +109,43 @@ binds {
 	Mod+Alt+Right { consume-or-expel-window-right; }
 
 	// Toggle floating mode for the current window.
-	Super+F { toggle-window-floating; }
+	Super+F repeat=false { toggle-window-floating; }
 
 	// Toggle fullscreen mode for the current window.
-	Super+Shift+F { fullscreen-window; }
+	Super+Shift+F repeat=false { fullscreen-window; }
 
 	// Toggle maximize mode for the current column.
-	Super+Ctrl+F { maximize-column; }
+	Super+Ctrl+F repeat=false { maximize-column; }
 
 	// Expand the current column to the available width.
-	Super+Shift+Ctrl+F { expand-column-to-available-width; }
+	Super+Shift+Ctrl+F repeat=false { expand-column-to-available-width; }
 
-	// Switch focus between floating & tilling windows.
-	Super+Tab { switch-focus-between-floating-and-tiling; }
+	// Switch focus between floating & tiling windows.
+	Super+Tab repeat=false { switch-focus-between-floating-and-tiling; }
 
 	// Toggle between the different preset column width options.
-	Super+R { switch-preset-column-width; }
+	Super+R repeat=false { switch-preset-column-width; }
 
 	// Toggle between the different preset window height options.
-	Super+Shift+R { switch-preset-window-height; }
+	Super+Shift+R repeat=false { switch-preset-window-height; }
 
 	// Center the current column.
-	Super+C { center-column; }
+	Super+C repeat=false { center-column; }
 
 	// Center all fully visible columns on screen.
-	Super+Ctrl+C { center-visible-columns; }
+	Super+Ctrl+C repeat=false { center-visible-columns; }
 
 	// Toggle the overview mode.
 	Super+Space repeat=false { toggle-overview; }
 
 	// Toggle tabbed column display mode.
-	Mod+W { toggle-column-tabbed-display; }
+	Mod+W repeat=false { toggle-column-tabbed-display; }
 
 	// Close the active window.
-	Super+Shift+C { close-window; }
+	Super+Shift+C repeat=false { close-window; }
 
 	// Kill the active window.
-	Super+Shift+Control+C { spawn-sh "kill -9 \"$(niri msg focused-window | sed -n 's/^  PID: //p')\"";}
+	Super+Shift+Control+C repeat=false { spawn-sh "kill -9 \"$(niri msg focused-window | sed -n 's/^  PID: //p')\"";}
 
 	// Screen brightness control for integrated monitors.
 	XF86MonBrightnessUp allow-when-locked=true { spawn-sh "brightnessctl set 2%+"; }
@@ -186,49 +186,49 @@ binds {
 	XF86AudioMicMute allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
 
 	// CD/DVD tray control.
-	XF86Eject { spawn-sh "eject -T"; }
+	XF86Eject repeat=false { spawn-sh "eject -T"; }
 
 	// OBS recording control.
-	Alt+Super+R { spawn-sh "obs-cmd --websocket obsws://localhost:3621 recording start"; }
-	Alt+Super+P { spawn-sh "obs-cmd --websocket obsws://localhost:3621 recording toggle-pause"; }
-	Alt+Super+S { spawn-sh "obs-cmd --websocket obsws://localhost:3621 recording stop"; }
+	Alt+Super+R repeat=false { spawn-sh "obs-cmd --websocket obsws://localhost:3621 recording start"; }
+	Alt+Super+P repeat=false { spawn-sh "obs-cmd --websocket obsws://localhost:3621 recording toggle-pause"; }
+	Alt+Super+S repeat=false { spawn-sh "obs-cmd --websocket obsws://localhost:3621 recording stop"; }
 
 	// Power menu.
-	XF86PowerOff allow-when-locked=true { spawn-sh "noctalia msg panel-toggle session"; }
-	XF86Sleep allow-when-locked=true { spawn-sh "noctalia msg panel-toggle session"; }
-	XF86Suspend  allow-when-locked=true { spawn-sh "noctalia msg panel-toggle session"; }
+	XF86PowerOff allow-when-locked=true repeat=false { spawn-sh "noctalia msg panel-toggle session"; }
+	XF86Sleep allow-when-locked=true repeat=false { spawn-sh "noctalia msg panel-toggle session"; }
+	XF86Suspend  allow-when-locked=true repeat=false { spawn-sh "noctalia msg panel-toggle session"; }
 
 	// Copying screenshots.
-	Print { spawn-sh "screenshot --copy area"; }
-	Ctrl+Print { spawn-sh "screenshot --copy monitor"; }
-	Shift+Print { spawn-sh "screenshot --copy window"; }
+	Print repeat=false { spawn-sh "screenshot --copy area"; }
+	Ctrl+Print repeat=false { spawn-sh "screenshot --copy monitor"; }
+	Shift+Print repeat=false { spawn-sh "screenshot --copy window"; }
 
 	// Saving screenshots.
-	Super+Print { spawn-sh "screenshot --save area"; }
-	Super+Ctrl+Print { spawn-sh "screenshot --save monitor"; }
-	Super+Shift+Print { spawn-sh "screenshot --save window"; }
+	Super+Print repeat=false { spawn-sh "screenshot --save area"; }
+	Super+Ctrl+Print repeat=false { spawn-sh "screenshot --save monitor"; }
+	Super+Shift+Print repeat=false { spawn-sh "screenshot --save window"; }
 
 	// Open a terminal emulator.
-	Super+Return { spawn "xdg-terminal-exec"; }
+	Super+Return repeat=false { spawn "xdg-terminal-exec"; }
 
 	// Open a program launcher.
-	Alt+Return { spawn-sh "noctalia msg panel-toggle launcher"; }
+	Alt+Return repeat=false { spawn-sh "noctalia msg panel-toggle launcher"; }
 
 	// Open Noctalia's control center.
-	Alt+Shift+Return { spawn-sh "noctalia msg panel-toggle control-center"; }
+	Alt+Shift+Return repeat=false { spawn-sh "noctalia msg panel-toggle control-center"; }
 
 	// Open an emoji picker.
-	Alt+Shift+E { spawn-sh "noctalia msg panel-toggle launcher /emo"; }
+	Alt+Shift+E repeat=false { spawn-sh "noctalia msg panel-toggle launcher /emo"; }
 
 	// Select from the clipboard.
-	Super+Shift+V { spawn-sh "noctalia msg panel-toggle clipboard"; }
+	Super+Shift+V repeat=false { spawn-sh "noctalia msg panel-toggle clipboard"; }
 
-	// Opan a permanent "clipboard" file.
-	Alt+Shift+V { spawn-sh "xdg-terminal-exec $EDITOR $HOME/Documents/Clipboard.txt"; }
+	// Open a permanent "clipboard" file.
+	Alt+Shift+V repeat=false { spawn-sh "xdg-terminal-exec $EDITOR $HOME/Documents/Clipboard.txt"; }
 
 	// Exit out of Niri.
-	Super+Shift+E { quit; }
-	Ctrl+Alt+Delete { quit; }
+	Super+Shift+E   repeat=false { quit; }
+	Ctrl+Alt+Delete repeat=false { quit; }
 
 	// Applications such as remote-desktop clients and software KVM switches may
 	// request that niri stops processing the keyboard shortcuts defined here
