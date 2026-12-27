@@ -6,6 +6,9 @@ Wallpaper by **Mikael Gustafsson**.
 <details>
 <summary><h3>Click here to see the monthly changelog (DD/MM/YYYY)</h3></summary>
 
+### 27/12/2026
+- JPEG XL thumbnailer for `luciole` is now working.
+
 ### 24/12/2026
 - `luciole` now has thumbnailing working.
 

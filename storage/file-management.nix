@@ -4,10 +4,10 @@
 		luciole
 
 		# Library for image loading and manipulation.
-		gdk-pixbuf # < For the Luciole file manager.
+		gdk-pixbuf
 
 		# Unprivileged sandboxing tool.
-		bubblewrap # < For the Luciole file manager.
+		bubblewrap
 
 		# Simple, fast and user-friendly alternative to find.
 		fd
@@ -82,7 +82,7 @@
 				MimeType=application/x-krita;
 			'';
 			destination = "/share/thumbnailers/kra.thumbnailer";
-	})
+		})
 
 		# Thumbnailing for audio files within certain file managers.
 		(pkgs.writeTextFile {
@@ -94,6 +94,23 @@
 				MimeType=audio/mpeg
 			'';
 			destination = "/share/thumbnailers/ffmpegaudio.thumbnailer";
+		})
+
+		# Thumbnailing for JPEG XL files within certain file managers.
+		(pkgs.writeShellApplication {
+			name = "jxl-thumbnailer";
+			runtimeInputs = [ pkgs.vips ];
+			text = ''vipsthumbnail "$1" --size "$3"x"$3" --output "$2"'';
+		})
+		(pkgs.writeTextFile {
+			name = "jxl-thumbnails";
+			text = ''
+				[Thumbnailer Entry]
+				TryExec=jxl-thumbnailer
+				Exec=jxl-thumbnailer %i %o %s
+				MimeType=image/jxl;
+			'';
+			destination = "/share/thumbnailers/jxl.thumbnailer";
 		})
 	];
 
@@ -229,15 +246,15 @@
 
 	# Configure the user's default directories.
 	environment.etc."nixos/storage/files/user-dirs.dirs".text = ''
-XDG_DESKTOP_DIR="${config.users.users.${config.user.name}.home}/Other/Desktop"
-XDG_DOCUMENTS_DIR="${config.users.users.${config.user.name}.home}/Documents"
-XDG_DOWNLOAD_DIR="${config.users.users.${config.user.name}.home}/Downloads"
-XDG_MUSIC_DIR="${config.users.users.${config.user.name}.home}/Music"
-XDG_PICTURES_DIR="${config.users.users.${config.user.name}.home}/Images"
-XDG_PROJECTS_DIR="${config.users.users.${config.user.name}.home}/Projects"
-XDG_PUBLICSARE_DIR="${config.users.users.${config.user.name}.home}/Other/Public"
-XDG_TEMPLATES_DIR="${config.users.users.${config.user.name}.home}/Other/Templates"
-XDG_VIDEOS_DIR="${config.users.users.${config.user.name}.home}/Videos"
+		XDG_DESKTOP_DIR="${config.users.users.${config.user.name}.home}/Other/Desktop"
+		XDG_DOCUMENTS_DIR="${config.users.users.${config.user.name}.home}/Documents"
+		XDG_DOWNLOAD_DIR="${config.users.users.${config.user.name}.home}/Downloads"
+		XDG_MUSIC_DIR="${config.users.users.${config.user.name}.home}/Music"
+		XDG_PICTURES_DIR="${config.users.users.${config.user.name}.home}/Images"
+		XDG_PROJECTS_DIR="${config.users.users.${config.user.name}.home}/Projects"
+		XDG_PUBLICSARE_DIR="${config.users.users.${config.user.name}.home}/Other/Public"
+		XDG_TEMPLATES_DIR="${config.users.users.${config.user.name}.home}/Other/Templates"
+		XDG_VIDEOS_DIR="${config.users.users.${config.user.name}.home}/Videos"
 '';
 
 	# Link file management and other related files to the user's home directory.
