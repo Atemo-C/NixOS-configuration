@@ -40,7 +40,7 @@
 			printf "│ %swindow%s | %sapplication%s | %sapp%s | %sprogram%s                                         │\n" "$SARG" "$CLR" "$SARG" "$CLR" "$SARG" "$CLR" "$SARG" "$CLR"
 			printf "│  Take a screenshot of the currently active window.                           │\n"
 			printf "│                                                                              │\n"
-			printf "│ %smonitor%s | %sdisplay%s | %sscreen%s | %soutput%s                                          │\n" "$SARG" "$CLR" "$SARG" "$CLR" "$SARG" "$CLR" "$SARG" "$CLR"
+			printf "│ %smonitor%s | %sdisplay%s | %sscreen%s | %soutput%s | %sfullscreen%s                              │\n" "$SARG" "$CLR" "$SARG" "$CLR" "$SARG" "$CLR" "$SARG" "$CLR"
 			printf "│  Take a screenshot of the currently active monitor.                          │\n"
 			printf "│                                                                              │\n"
 			printf "├─ %sExamples%s ───────────────────────────────────────────────────────────────────┤\n" "$BOL" "$CLR"
@@ -88,7 +88,7 @@
 					# Set the correct screenshot type.
 					"area"|"free"|"region") type="screenshot";;
 					"window"|"application"|"app"|"program") type="screenshot-window";;
-					"monitor"|"display"|"screen"|"output") type="screenshot-screen";;
+					"monitor"|"display"|"screen"|"output"|"fullscreen") type="screenshot-screen";;
 
 					# Check for missing sub-argument.
 					"")
@@ -120,7 +120,7 @@
 					# Set the correct screenshot type.
 					"area"|"free"|"region") type="screenshot";;
 					"window"|"application"|"app"|"program") type="screenshot-window";;
-					"monitor"|"display"|"screen"|"output") type="screenshot-screen";;
+					"monitor"|"display"|"screen"|"output"|"fullscreen") type="screenshot-screen";;
 
 					# Check for missing sub-argument.
 					"")
@@ -218,8 +218,7 @@
 			# Check for missing argument.
 			"")
 				# Display the help message and exit.
-				echo "[ !! ] No argument was given; See the help below.\n"
-				helpme && exit 1
+				helpme && exit 2
 			;;
 
 			# Check for invalid arguments.

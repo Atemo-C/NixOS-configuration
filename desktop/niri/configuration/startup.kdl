@@ -1,2 +1,3 @@
 // Programs to automatically start with Niri.
+// This file originates from `/etc/nixos/desktop/niri/configuration/`.
 spawn-sh-at-startup "oniri --tiling-layout --edges-maximizing --reclaim-space"

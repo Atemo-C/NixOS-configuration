@@ -210,7 +210,6 @@ orientation = "horizontal"
 [shell]
 clipboard_auto_paste = "ctrl_v"
 clipboard_confirm_clear_history = false
-corner_radius_scale = 0.5000000074505806
 niri_overview_type_to_launch_enabled = true
 polkit_agent = true
 telemetry_enabled = true
@@ -309,7 +308,9 @@ telemetry_enabled = true
 
 [theme]
 community_palette = "Breeze"
+pure_black_dark = true
 source = "community"
+wallpaper_scheme = "m3-content"
 
     [theme.templates]
     builtin_ids = [ "luciole", "niri" ]

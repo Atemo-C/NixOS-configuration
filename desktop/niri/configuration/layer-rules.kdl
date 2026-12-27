@@ -1,3 +1,6 @@
+// Layer rules.
+// This file originates from `/etc/nixos/desktop/niri/configuration/`.
+
 // Show the wallpaper configured in Noctalia in the overview as well.
 layer-rule {
 	match namespace="^noctalia-backdrop"

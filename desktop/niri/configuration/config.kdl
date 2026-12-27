@@ -1,0 +1,15 @@
+// Import all the Niri configuration files.
+// This file originates from `/etc/nixos/desktop/niri/configuration/`.
+include optional=true "animations.kdl"
+include optional=true "bindings.kdl"
+include optional=true "blur.kdl"
+include optional=true "cursor.kdl"
+include optional=true "environment.kdl"
+include optional=true "input.kdl"
+include optional=true "layer-rules.kdl"
+include optional=true "layout.kdl"
+include optional=true "misc.kdl"
+include optional=true "output.kdl"
+include optional=true "switch-events.kdl"
+include optional=true "window-rules.kdl"
+include optional=true "noctalia.kdl"

@@ -1,3 +1,6 @@
+// Miscellaneous settings.
+// This file originates from `/etc/nixos/desktop/niri/configuration/`.
+
 // Disable the hotkey overlay when starting Niri.
 hotkey-overlay { skip-at-startup; }
 

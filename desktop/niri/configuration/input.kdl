@@ -1,3 +1,5 @@
+// Input configuration.
+// This file originates from `/etc/nixos/desktop/niri/configuration/`.
 input {
 	keyboard {
 		// Delay in milliseconds before a held-down key repeats.

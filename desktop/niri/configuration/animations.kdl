@@ -1,0 +1,3 @@
+// Slightly speed up animations.
+// This file originates from `/etc/nixos/desktop/niri/configuration/`.
+animations { slowdown 0.7; }
