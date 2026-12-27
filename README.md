@@ -11,6 +11,7 @@ Wallpaper by **Mikael Gustafsson**.
 - Minor corrections to the `oniri` package.
 - The desktop configuration is now properly split and cleaner.
 - The theming module has been slightly tweaked.
+- `smartd` should now avoid waking up sleeping drives as often.
 
 ### 24/12/2026
 - `luciole` now has thumbnailing working.
