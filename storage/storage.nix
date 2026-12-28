@@ -59,7 +59,7 @@
 		XDG_MUSIC_DIR="${config.users.users.${config.user.name}.home}/Music"
 		XDG_PICTURES_DIR="${config.users.users.${config.user.name}.home}/Images"
 		XDG_PROJECTS_DIR="${config.users.users.${config.user.name}.home}/Projects"
-		XDG_PUBLICSARE_DIR="${config.users.users.${config.user.name}.home}/Other/Public"
+		XDG_PUBLICSHARE_DIR="${config.users.users.${config.user.name}.home}/Other/Public"
 		XDG_TEMPLATES_DIR="${config.users.users.${config.user.name}.home}/Other/Templates"
 		XDG_VIDEOS_DIR="${config.users.users.${config.user.name}.home}/Videos"
 '';
