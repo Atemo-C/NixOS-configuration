@@ -23,9 +23,6 @@
 	# GPU configuration and utilities.
 	./gpu.nix
 
-	# AMD GPU overclocking support.
-	../../system/amdgpu-overclocking.nix
-
 	# Input devices and keyboard layout.
 	./input.nix
 
