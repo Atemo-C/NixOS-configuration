@@ -6,6 +6,9 @@ Wallpaper by **Mikael Gustafsson**.
 <details>
 <summary><h3>Click here to see the monthly changelog (DD/MM/YYYY)</h3></summary>
 
+### 28/12/2026
+The boot configuration has been split in three dedicated modules.
+
 ### 27/12/2026
 - JPEG XL thumbnailer for `luciole` is now working.
 - Minor corrections to the `oniri` package.
