@@ -9,7 +9,11 @@
 
 	nix = {
 		# Set the path of the NixOS configuration.
-		nixPath = [ "nixos-config=/etc/nixos/hosts/${config.networking.hostName}/components.nix" ];
+		nixPath = [
+			"nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos"
+			"nixos-config=/etc/nixos/hosts/${config.networking.hostName}/components.nix"
+			"/nix/var/nix/profiles/per-user/root/channels"
+		];
 
 		# Automatically replace files in store that have identical content with hard links to one copy.
 		# This saves disk space.
