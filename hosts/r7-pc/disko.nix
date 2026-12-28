@@ -1,103 +1,35 @@
+# Host-specific storage configuration using Disko.
 { disko.devices.disk.main = {
-	type = "disk";
-
 	# Device to format and partition.
-	# Prefer a stable identifier when possible, instead of something like `/dev/sda`.
+	# When possible, prefer a stable identifier instead of something like `/dev/sda`.
 	device = "/dev/disk/by-id/nvme-CT2000P510SSD5_2522E9C132DC";
 
-	content = {
-		# Partition table.
-		type = "gpt";
+	content.partitions = {
+		swap = {
+			# Swap size.
+			size = "24G";
 
-		# Partition layout.
-		partitions = {
-			# 2 MB partition for legacy BIOS-only systems.
-			bios = {
-				size = "2M";
-				type = "EF02";
+			content.settings = {
+				# Enable discard; Enable on supported SSDs only.
+				allowDiscards = true;
+
+				# USB flash drive as decryption key, with manual password fallback.
+				# If you use one, keep it very well-hidden, and only use it when safe to.
+				keyFileSize = 4096;
+				keyFile = "/dev/disk/by-id/usb-Generic_Flash_Disk_94A5D05A-0:0";
+				keyFileTimeout = 10;
 			};
+		};
 
-			# 1GB fat32 boot/ESP partition.
-			esp = {
-				size = "1G";
-				type = "EF00";
-				content = {
-					type = "filesystem";
-					format = "vfat";
-					mountpoint = "/boot";
-					mountOptions = [ "umask=077" ];
-				};
-			};
+		root.content.settings = {
+			# Enable discard; Enable on supported SSDs only.
+			allowDiscards = true;
 
-			# 24 GB encrypted swap volume.
-			swap = {
-				size = "24G";
-				content = {
-					type = "luks";
-					name = "swap";
-					settings = {
-						# Whether to enable discard; Enable on SSDs only.
-						allowDiscards = true;
-
-						#USB flash drive as encryption key, with manual password fallback.
-						# If you use one, keep it very well-hidden, and only use it when safe to.
-						keyFileSize = 4096;
-						keyFile = "/dev/disk/by-id/usb-Generic_Flash_Disk_94A5D05A-0:0";
-						keyFileTimeout = 10;
-					};
-
-					# Define the type as swap and enable hibernation support.
-					content = {
-						type = "swap";
-						resumeDevice = true;
-					};
-				};
-			};
-
-			# Encrypted Btrfs volume taking the remaining storage space.
-			root = {
-				size = "100%";
-
-				content = {
-					type = "luks";
-					name = "storage";
-
-					settings = {
-						# Whether to enable discard; Enable on SSDs only.
-						allowDiscards = true;
-
-						# USB flash drive as encryption key, with manual password fallback.
-						# If you use one, keep it very well-hidden, and only use it when safe to.
-						keyFileSize = 4096;
-						keyFile = "/dev/disk/by-id/usb-Generic_Flash_Disk_94A5D05A-0:0";
-						keyFileTimeout = 10;
-					};
-
-					# Define the type as btrfs storage.
-					# ZSTD compression is used everywhere;
-					# `noatime` is added for the @nix subvolume as well.
-					content = {
-						type = "btrfs";
-						extraArgs = [ "-f" ];
-						subvolumes = {
-							"@" = {
-								mountpoint = "/";
-								mountOptions = [ "compress=zstd:3" ];
-							};
-
-							"@home" = {
-								mountpoint = "/home";
-								mountOptions = [ "compress=zstd:3" ];
-							};
-
-							"@nix" = {
-								mountpoint = "/nix";
-								mountOptions = [ "compress=zstd:3" "noatime" ];
-							};
-						};
-					};
-				};
-			};
+			# USB flash drive as decryption key, with manual password fallback.
+			# If you use one, keep it very well-hidden, and only use it when safe to.
+			keyFileSize = 4096;
+			keyFile = "/dev/disk/by-id/usb-Generic_Flash_Disk_94A5D05A-0:0";
+			keyFileTimeout = 10;
 		};
 	};
 }; }

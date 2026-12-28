@@ -445,12 +445,12 @@ Here, I will be using a US international layout with dead keys as the main layou
 ```
 3. Save the file and close it.
 
-### The main `settings.nix` module
+### The main `components.nix` module
 This is the file where all relevant modules are imported, and where all other miscellaneous computer-specific settings are set. It also imports the main `global-modules.nix` module, which itself imports the rest of the system.
 
-1. Create the `/mnt/etc/nixos/hosts/my-computer/settings.nix` module and open with your text editor:
+1. Create the `/mnt/etc/nixos/hosts/my-computer/components.nix` module and open with your text editor:
 ```shell
-<editor> /mnt/etc/nixos/hosts/my-computer/settings.nix
+<editor> /mnt/etc/nixos/hosts/my-computer/components.nix
 ```
 2. In this file:
 	- Import the previously created `input.nix` module.
@@ -497,9 +497,9 @@ Note that you can see optional imports at the bottom of the `global-modules.nix`
 ```
 
 ### User name and title
-1. Open the `/mnt/etc/nixos/user/settings.nix` module with your text editor:
+1. Open the `/mnt/etc/nixos/user/components.nix` module with your text editor:
 ```shell
-<editor> /mnt/etc/nixos/user/settings.nix
+<editor> /mnt/etc/nixos/user/components.nix
 ```
 2. Change the username and title to your own. You may also wish to edit which additional groups your user is added to, or whatever other user-specific changes you want.
 3. Save the file and close it.
@@ -521,7 +521,7 @@ nix-channel --update
 ```
 5. Install the system with the following command, replacing `my-computer` with the computer name you previously chose. If you have low RAM, use an HDD, or have a slow CPU, this installation process will take a while.
 ```shell
-nixos-install -I nixos-config=/mnt/etc/nixos/hosts/my-computer/settings.nix
+nixos-install -I nixos-config=/mnt/etc/nixos/hosts/my-computer/components.nix
 ```
 If it fails to build due to errors in the configuration, fix them, and try again. If the installation fails due to a package that fails to build, you may comment said package out until it is fixed in nixpkgs and try again.
 6. Once NixOS is installed, set your user's password, replacing `your-user-here` with the username you previously chose.
@@ -532,7 +532,7 @@ nixos-enter --root /mnt --command 'passwd your-user-here'
 
 ## Post-installation notes
 - You will need to bring your own user's files (or start fresh), and might need to set some settings in some parts of the system (e.g. Noctalia's wallpaper settings, etc). I have my own on a backup, which allows me to easily transfer over everything and have the same system on every computer I own.
-- When upgdating or upgrading NixOS, you will not have to manually type the full path to your device's configuration. Instead, if your default user shell stays FISH, you can simply use the provided shell abbreviations like `nix-update-now`, `nix-upgrade-boot` etc, and it will automatically point to the correct file on the computer, assuming your computer's name (hostname), directory its `settings.nix` module resides in, are all named the same and located in the correct place.
+- When upgdating or upgrading NixOS, you will not have to manually type the full path to your device's configuration. Instead, if your default user shell stays FISH, you can simply use the provided shell abbreviations like `nix-update-now`, `nix-upgrade-boot` etc, and it will automatically point to the correct file on the computer, assuming your computer's name (hostname), directory its `components.nix` module resides in, are all named the same and located in the correct place.
 - You may be very confused about some things within the desktop, this is almost to be expected, since you would be using **my** configuration tailored specifically towards **my** needs and desires. Again, this whole guide is more for me to remember and for you to take inspiration from, rather than a copy-and-paste command guide.
 - You can report any bugs and suggest features you may want, but I will most likely not offer support otherwise.
 - If you have a metered network connection, this is not for you. If you have a weak computer, this is not for you. If you are not me, this is probably not for you either.
