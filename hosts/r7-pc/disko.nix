@@ -1,4 +1,4 @@
-# Host-specific storage configuration using Disko.
+# This module is imported in `/etc/nixos/hosts/r7-pc/components.nix`.
 { disko.devices.disk.main = {
 	# Device to format and partition.
 	# When possible, prefer a stable identifier instead of something like `/dev/sda`.

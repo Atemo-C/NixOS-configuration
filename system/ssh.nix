@@ -1,18 +1,17 @@
+# This module is imported in `/etc/nixos/global-modules.nix`.
 { config, ... }: { services.openssh = {
-	# Whether to enable the OpenSSH secure shell daemon.
+	# Enable the OpenSSH secure shell daemon.
 	enable = true;
 
-	# Which ports the SSH daemon should listen to.
+	# Port(s) the SSH daemon should listen to.
 	ports = [ 4096 ];
 
+	# Only allow login for the normal user.
 	settings = {
-		# If specified, login is allowed only for the listed users.
 		AllowUsers = [ "${config.user.name}" ];
-
-		# Whether to permit root login through SSH.
 		PermitRootLogin = "no";
 	};
 
-	# Whether to start an instance for each incoming connection.
+	# Start an instance for each incoming connection.
 	startWhenNeeded = true;
 }; }

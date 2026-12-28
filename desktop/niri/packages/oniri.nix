@@ -1,3 +1,4 @@
+# This package is invoked in `/etc/nixos/desktop/niri/niri.nix`.
 {
 	lib,
 	rustPlatform,

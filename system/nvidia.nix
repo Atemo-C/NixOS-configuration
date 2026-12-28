@@ -1,4 +1,4 @@
-# This module assumes the use of a GTX 1630 or later GPU (Turing).
+# This module can be imported in your host's `components.nix` module.
 { config, lib, ... }: { config = lib.mkIf (config.hardware.activeGpu == "nvidia") {
 	# Use the proprietary NVIDIA GPU drivers.
 	services.xserver.videoDrivers = [ "nvidia" ];
@@ -23,14 +23,14 @@
 
 	hardware = {
 		nvidia = {
-			# Whether to enable the open-source NVIDIA kernel modules (recommended for 560+ drivers).
+			# Enable the open-source NVIDIA kernel modules (recommended for 560+ drivers).
 			open = true;
 
-			# Whether to enable power management through systemd; Often necessary for stable suspend.
+			# Enable power management through systemd; Often necessary for stable suspend.
 			powerManagement.enable = true;
 		};
 
-		# Whether to enable dynamic CDI configuration for NVIDIA GPUs.
+		# Enable dynamic CDI configuration for NVIDIA GPUs.
 		nvidia-container-toolkit.enable = false;
 	};
 

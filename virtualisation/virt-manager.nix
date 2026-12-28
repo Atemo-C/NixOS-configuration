@@ -1,3 +1,4 @@
+# This module can be imported in your host's `components.nix` module.
 { config, lib, pkgs, ... }: let virt = config.programs.virt-manager.enable; in {
 	# Whether to enable the virt-manager UI for managing libvirt virtual machines.
 	programs.virt-manager.enable = true;

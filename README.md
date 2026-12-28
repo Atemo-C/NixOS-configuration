@@ -1,48 +1,5 @@
-![Screenshot of my desktop running this NixOS configuration](./desktop.webp)
+![Screenshot of my main workstation running this NixOS configuration](./desktop.webp)
 Wallpaper by **Mikael Gustafsson**.
-
----
-
-<details>
-<summary><h3>Click here to see the monthly changelog (DD/MM/YYYY)</h3></summary>
-
-### 28/12/2026
-- The boot configuration has been split in three dedicated modules.
-- The `computers` directory has been renamed to `hosts`.
-- Renamed `configuration.nix` to `global-modules.nix`.
-
-### 27/12/2026
-- JPEG XL thumbnailer for `luciole` is now working.
-- Minor corrections to the `oniri` package.
-- The desktop configuration is now properly split and cleaner.
-- The theming module has been slightly tweaked.
-- `smartd` should now avoid waking up sleeping drives as often.
-
-### 24/12/2026
-- `luciole` now has thumbnailing working.
-
-### 23/12/2026
-- Changed the programs theme to Breeze Dark.
-- `mediawriter` now respects said theme.
-
-### 22/12/2026
-- Updated `oniri` to `1.3.12`.
-- Now using the `--tilling-layout`, `--edges-maximizing`, and `--reclaim-space` options with `oniri`.
-- The struts in `niri` have been set to 0 thanks to the above change.
-
-### 11/12/2026
-- Networking configuration has been split into three separate modules.
-
-### 10/12/2026
-- Replaced `thunar` with `luciole`.
-- Updated Noctalia's configuration.
-- Removed the warning for AI scrapers reading this configuration. It has proved useless at preventing misinformation/outdated information about this configuration's goals and inner workings.
-- The `foot` server now automatically starts with `xdg.serverAutostart`.
-
-### 08/12/2026
-- `rpcs3` now has a proper `programs` option upstream, so the manual tweaks for it have been removed.
-
-</details>
 
 ---
 
@@ -54,113 +11,116 @@ Wallpaper by **Mikael Gustafsson**.
 
 # Introduction
 ## What this configuration is
-This is the NixOS configuration I use on my computers. It is not meant to be used by anyone else; Instead, you may take inspiration from it to build your own configuration.
-
-It is also the successor to my old NixOS configuration (which in itself was not the first), which has long been archived. If you are curious about it and can bear the terrible code, it is still available, though not usable. \
+This is my NixOS configuration. It is the successor to my old and rather terrible (but not first) NixOS configuration, which can still be found at the link below for archival purposes. \
 https://github.com/Atemo-C/OLD-NixOS-Configuration
+
+It builds a common Niri + Noctalia desktop experience, which is shared across multiple hosts. Host-specific modules, such as hardware configurations and certain package groups to install, reside in each host's own directory, whilst the shared desktop experience is imported in the [`global-modules.nix`](./global-modules.nix) module.
+
+It is a single-user system for general personal computing, targeting somewhat modern x86_64 CPUs (what do you mean, 2009 is not modern?). It is made for myself, and whilst it is not suited to most other people, everyone is free to take inspiration from this configuration. Using it as-is for yourself is not recommended.
 
 ## NixOS components
 ### NixOS channel
-This configuration is made to be run with the `nixos-unstable-small` channel, though it can be used with the `nixos-unstable` channel as well, but often not without minor tweaks.
+This configuration is made to be run with the `nixos-unstable-small` channel, though it can be used with the `nixos-unstable` channel if holding commits from this repository by about a week at a time.
 
-The usage of the `nixos-unstable-small` channel makes this configuration unsuitable for weaker hardware, notably, towards computers with weak CPUs and less than 6 GB of RAM. This can be somewhat alleviated by:
-- Using the `nixos-unstable` channel instead to avoid more software compilation.
-- Replacing most graphical programs with Flatpaks.
-- Building the NixOS configuration from a more powerful remote builder.
+The usage of the `nixos-unstable-small` channel makes this configuration unsuitable for weaker hardware, notably towards computers with a weak CPU and less than 8 GB of RAM. This can be alleviated, in parts, by:
+- Using the `nixos-unstable` channel instead, to avoid more software compilation
+- Replacing most graphical programs with Flatpaks or AppImages
+- Building the NixOS configuration from a more powerful remote builder
 - Having a large and fast swap space available.
-I use this configuration on weaker hardware than this, so, it is possible.
+
+I use this configuration on weaker hardware than what I have listed, so, it is definitely possible, though the experience might not be very pleasant during NixOS rebuilds. Trust me, I wish it would be lighter as well.
 
 ### Disko
-Since NixOS does not yet have a built-in way to declaratively partition and format the storage device where NixOS is installed, Disko is used. Manual partitioning is of course still available and works fine. \
+Since NixOS does not yet have a built-in way to declaratively partition and format the storage device(s) where NixOS is installed onto, I use `disko`. This is, as of now, the only external tool I use in NixOS. \
 https://github.com/nix-community/disko
 
-### Nix Flakes
-Unlike many other modern NixOS configurations, this one does not make use of Nix Flakes. They are nice, are genuinely useful, but are not something I need. I also like the idea of staying as close as possible to "just NixOS", but this is strictly a personal taste kind of thing.
+### Nix Flakes, Home Manager, etc.
+I do not use any of them. One can easily argue that they could make great parts of this configuration better, and if that is the case, that is great. But I find working in a 'standard' NixOS environment a lot more pleasant, if not a bit more tedious at times. But I enjoy it greatly, and at the end of the day, a computing experience I enjoy is quite important to me. This is also one of the reasons I like tightly integrated operating systems like Haiku.
 
-### Home Manager
-Same as for Nix Flakes.
+### Other packaging formats.
+Flatpaks and AppImage support can easily be added with:
+- `services.flatpak.enable = true;` and enabling a relevant XDG portal
+- `programs.appimage.enable = true; programs.appimage.binfmt = true;`
 
-### Other packaging formats
-Flatpaks and other packaging formats are not included by default in this configuration. They can easily be added if desired.
+I try to avoid them as much as I can. Nix promises many great things for packages, so, ideally, they have to work, and work great. If there happens to be a problem with a Nix package, my first instinct is to find the solution and fix it; Only if I cannot do that do I temporarily use something like an AppImage.
 
 ## Desktop components
 ### Boot loader
-Limine is the bootloader. It is the nicest complete bootloader I have come across yet, and I see no reason for my use-case to use another one. \
-https://limine-bootloader.org/
+Limine is the bootloader. It is the nicest complete bootloader I have come across yet, and I really enjoy it. \
+https://limine-bootloader.org
 
-### Display manager
-Noctalia Greeter is the display manager. It integrates with the Noctalia desktop shell, and is a natural fit. \
+### Display/Login manager
+Noctalia Greeter is the display manager. It integrates with the Noctalia desktop shell and the Luciole file manager, and is thus a natural fit. \
 https://github.com/noctalia-dev/noctalia-greeter
 
 ### Wayland compositor
-Niri is the Wayland compositor. It is lightweight, snappy, easy, full-featured, and the scrollable-tiling model is too nice to live without. In addition, I also use the Oniri program, which automatically maximizes a window when it is the only one present on a workspace. \
+Niri is the Wayland compositor. It is relatively lightweight, snappy, easy, full-featured, and the scrollable-tiling model is too enjoyable to live without. In addition, I also use the Oniri program, which automatically maximizes a window when it is the only one present on a workspace. I package Oniri myself as a standard Nix package in this configuration. \
 https://github.com/niri-wm/niri \
-https://github.com/Antiz96/oniri
+https://github.com/Antiz96/oniri \
+[`desktop/niri/packages/oniri.nix`](./desktop/niri/packages/oniri.nix)
 
 ### Desktop shell
-Noctalia is the desktop shell. It integrates with the Noctalia Greeter, and, despite being very, *very* full-featured, it usually runs with a footprint of under 200 MB of RAM on my 32 GB RAM system. \
-https://noctalia.dev/
+Noctalia is the desktop shell. It integrates with the Noctalia Greeter and the Luciole file manager, and is thus a natural fit. Despite being very full-featured and pleasant to use, it usually runs with a footprint of under 180 MB of RAM, and lower still on more constrained hardware, being considerably lighter and snappier than many Quickshell-based alternatives I have tried.
 
-## Other components
-All other elements are visible in the configuration, but here are a few ones I can think of that may have some importance:
-- Web browser: LibreWolf (https://librewolf.net/)
-- Text editor: Micro (https://micro-editor.github.io/)
-- User shell: FISH (https://fishshell.com/)
+### Other notable component
+All other important elements are present within the configuration, but here are a few ones I can think of that may have some importance:
+- Default web browser: LibreWolf (https://librewolf.net)
+- Default text editor: Micro (https://micro-editor.github.io)
+- User shell: FISH (https://fishshell.com) (the system shell remains BASH)
 - Terminal emulator: Foot (https://codeberg.org/dnkl/foot)
 - File manager: Luciole (https://github.com/noctalia-dev/luciole)
 
-# Use cases, hardware requirements, known limitations
-## Targeted use-case
-This configuration is made to be a single-user system for general personal computing for x86_64 CPUs. It is made entirely for me and me alone. Most people would be better off taking inspiration from this configuration rather than cloning it.
-
-## Hardware requirements
-### Sane minimum
-These are minimum specifications that actually will let you have a usable experience. I use this configuration on my HP 250 G6, which has worse specifications (1x4 GB of RAM, 5400 RPM HDD…), but having more RAM and an SSD would make things much better.
-| Components | Details |
-|------------|---------|
-| CPU        | 64-bit dual-core CPU<br>With hyperthreading |
-| GPU        | Modern-enough iGPU with modern API support<br>Or dGPU with >2 GB of VRAM and modern API support |
-| RAM        | Over 4 GB of RAM<br>Swap will be needed, and it will be heavily used with less than 4 |
-| Storage    | 128 GB of solid-state storage |
-| Display    | 1366x768 screen resolution<br>Not yet tested at lower resolutions |
-
-### Recommended
-These are specifications that should make the experience great for everyday usage and some more advanced use-cases.
-| Components | Details |
-|------------|---------|
-| CPU        | 64-bit quad-core CPU |
-| GPU        | Modern iGPU with dual-channel or more memory<br>Or dGPU with >4 GB of VRAM and modern APU support |
-| RAM        | Over 8 GB of RAM<br>Swap may be needed when compilling software from source |
-| Storage    | 256 GB of fast solid-state storage |
-| Display    | 1600x900 or 1680x1050 screen resolution<br>(At normal scaling)
-
-### Comfortable
-You should almost never have to worry about resources with such system specifications.
-| Components | Details |
-|------------|---------|
-| CPU        | 64-bit quad-core CPU<br>With hyper-threading |
-| GPU        | Modern iGPU with dual-channel or more memory<br>Or dGPU with >6 GB of VRAM and modern APU support |
-| RAM        | Over 16 GB or RAM |
-| Storage    | 512 GB modern NVMe SSD |
-| Display    | 1920x1080 screen resolution and above<br>Not yet tested at higher resolutions |
-
-## Features not yet implemented or thoroughly tested
-Included but not limited to:
-- Accessibility features (I have no one with accessibility needs to test things with)
+# Features, resources, and help
+## Features not yet implemented or tested
+Including but *not limited to*:
+- Various accessibility features (I have no one with accessibility needs to properly test things with)
 - Touchscreen support (I have no touchscreen-capable device)
-- Remote desktop
-- NVIDIA GPUs (I no longer have an NVIDIA GPU, the existing NVIDIA configuration is best-effort and from when I still had a GTX 1660 SUPER. However, there are still some interesting NVIDIA-only tweaks within this configuration, such as actually working 3D acceleration in Virt Manager when using an NVIDIA GPU with the proprietary drivers.)
+- Remote desktop support
+- NVIDIA GPUs
+	Note for NVIDIA: I used to have a GTX 1660 SUPER, and have built proprietary driver support for it in this configuration. I even have extended tweaks like working 3D acceleration for libvirt + Virt-Manager with the proprietary drivers, and other tweaks. However, as I no longer have it, the provided NVIDIA module is best-effort.
 
-# Applying this configuration
-> [!Warning]
-> I must remind you that this installation is purely what I use, and you would most likely be better off taking inspiration from this configuration rather than just cloning and using it as-is.
->
-> The following installation instructions are what I want most of my systems to be configured like. They are more of a reminder for me than a guide for you.
->
-> To stay as reasonably dependency-free and universal as possible, all installation steps will use standard utilities through the command-line. You may adapt them to whichever tool fits your installation workflow best.
+### Hardware, time, and money
+Some of these could be solved with more time, but most importantly more hardware. If you have relevant hardware and want to suggest improvements, please feel free to do so. If you have relevant hardware and wish to send it to me, or send monetary support to let me acquire it, feel free to contact me on Matrix at `@atemo:matrix.org`. Thank you!
+
+A list of hardware that would be nice to have:
+- An NVIDIA GPU of the Turing generation or later (1630 and above)
+- A touchscreen-capable display with Linux drivers already in the Kernel, that can be plugged in via DisplayPort or HDMI
+- A 1440p or 4K monitor for accurate scaling testing, that can be plugged in via DisplayPort or HDMI
+- A good-condition CRT monitor (+ relevant adapters) for accurate retro and low-resolution testing
+- Hardware upgrades to make my life less miserable (most important on weaker machines):
+	- 2×16 GB of DDR5 6000 MHz desktop RAM (R7 PC upgrade, notably Kingston KF560C30-16)
+	- 2×4 GB of DDR4 laptop RAM (HP 250 G6 laptop upgrade)
+	- 2×4 GB of DDR3 desktop RAM (Dell OptiPlex 380 upgrade)
+	- 2×2 GB of PC3-8500 1066 MHz RAM (ThinkPad L510 upgrade)
+	- Extremely low power (no external power connector), low-profile AMD GPU with modern drivers (Dell OptiPlex 380 upgrade to replace the completely fried integrated Intel graphics)
+	- 3× 2.5" SATA SSD (HP 250 G6, Dell OptiPlex 380, and ThinkPad L510 upgrade)
+
+## Some helpful NixOS resources
+Help is available in:
+- The configuration.nix(5) man page
+- The on-device manual by running `nixos-help`
+- The online manual at https://nixos.org/manual/nixos/unstable/index.html
+- The NixOS Wiki at https://wiki.nixos.org
+- The Nix.dev documentation for the nix ecosystem at https://nix.dev
+
+A searchable list of available packages can be found here: \
+https://search.nixos.org/packages?channel=unstable
+
+A searchable list of available options can be found here: \
+https://search.nixos.org/options?channel=unstable
+
+Niri's documentation can be found here: \
+https://niri-wm.github.io/niri/index.html
+
+Documentation for the Noctalia ecosystem can be found here: \
+https://docs.noctalia.dev/
+
+## Installation
+Clean and correct installation instructions will be updated and added here at a later date. They will be more of a reminder for me than a guide for you. \
+The previous instructions are still here, but **they are outdated**! (Only very slightly, though.) \
 
 <details>
-<summary><h1>Click here to see the installation instructions</h1></summary>
+<summary>If you want to see them for now, you can click here.</summary>
 
 ## Assumptions
 It is assumed, for these installation instructions, that you:
@@ -394,17 +354,17 @@ git clone https://github.com/Atemo-C/NixOS-configuration /mnt/etc/nixos
 ```
 5. Choose a name for your computer, all in lowercase and with no special characters. This will be the named used by your computer on the network, the directory its own modules will reside in, and more. \
 For this guide, I will call it `my-computer`. Replace every instance of it in this guide with your desired one.
-6. Create the directory `/mnt/etc/nixos/hosts/my-computer`:
+6. Create the directory `/mnt/etc/nixos/computers/my-computer`:
 ```shell
-mkdir -v /mnt/etc/nixos/hosts/my-computer
+mkdir -v /mnt/etc/nixos/computers/my-computer
 ```
 7. Move the hardware configuration file to your computer's directory:
 ```shell
-mv -v ~/hardware-configuration.nix /mnt/etc/nixos/hosts/my-computer/
+mv -v ~/hardware-configuration.nix /mnt/etc/nixos/computers/my-computer/
 ```
 8. Move the `disko.nix` module to your computer's directory:
 ```shell
-mv -v ~/disko.nix /mnt/etc/nixos/hosts/my-computer/
+mv -v ~/disko.nix /mnt/etc/nixos/computers/my-computer/
 ```
 
 ### `gpu.nix` module
@@ -412,7 +372,7 @@ If you have an Intel GPU, you can ignore the creation of this module.
 
 1. If you have an AMD GPU and desire AMD-specific packages, or have an NVIDIA GPU (1630 and above only), create the `gpu.nix` module and open it with your text editor:
 ```shell
-<editor> /mnt/etc/nixos/hosts/my-computer/gpu.nix
+<editor> /mnt/etc/nixos/computers/my-computer/gpu.nix
 ```
 2. In this file, define what GPU you are using with the `hardware.activeGpu` option. It can be one of `default` (Intel/AMD/etc), `amd` (for ROCM support and AMD-specific packages), or `nvidia` (for NVIDIA GPUs, 1630 and above only). You may additionally set other GPU options if you want, like support for overclocking, or other GPU-related tools. If you only use an Intel GPU or an AMD GPU without any special need, you may simply not create this module.
 ```nix
@@ -424,9 +384,9 @@ If you have an Intel GPU, you can ignore the creation of this module.
 3. Save the file and close it.
 
 ### `input.nix`
-1. Create the `/mnt/etc/nixos/hosts/my-computer/input.nix` module and open it with your text editor:
+1. Create the `/mnt/etc/nixos/computers/my-computer/input.nix` module and open it with your text editor:
 ```shell
-<editor> /mnt/etc/nixos/hosts/my-computer/input.nix
+<editor> /mnt/etc/nixos/computers/my-computer/input.nix
 ```
 2. In this file, you can set your keyboard layout configuration with `services.xserver.xkb = {};`; The important settings will be applied to other environments as well (TTY, Wayland, etc). \
 Here, I will be using a US international layout with dead keys as the main layout, with a normal French layout as the secondary one.
@@ -445,29 +405,29 @@ Here, I will be using a US international layout with dead keys as the main layou
 ```
 3. Save the file and close it.
 
-### The main `components.nix` module
-This is the file where all relevant modules are imported, and where all other miscellaneous computer-specific settings are set. It also imports the main `global-modules.nix` module, which itself imports the rest of the system.
+### The main `settings.nix` module
+This is the file where all relevant modules are imported, and where all other miscellaneous computer-specific settings are set. It also imports the main `configuration.nix` module, which itself imports the rest of the system.
 
-1. Create the `/mnt/etc/nixos/hosts/my-computer/components.nix` module and open with your text editor:
+1. Create the `/mnt/etc/nixos/computers/my-computer/settings.nix` module and open with your text editor:
 ```shell
-<editor> /mnt/etc/nixos/hosts/my-computer/components.nix
+<editor> /mnt/etc/nixos/computers/my-computer/settings.nix
 ```
 2. In this file:
 	- Import the previously created `input.nix` module.
 	- If it exists, import the previously created `gpu.nix` module.
-	- Import the main `global-modules.nix` module.
+	- Import the main `configuration.nix` module.
 	- Import the `disko.nix` module.
 	- Import the `hardware-configuration.nix` module.
 	- If you are on a UEFI system, let the boot variables be editable by the bootloader.
 	- Set your computer's hostname as previously mentioned.
 	- Add any other computer-specific configuration or module imports you may wish to have.
-Note that you can see optional imports at the bottom of the `global-modules.nix` module, which you can import there as well. Here is what it looks like in my case, for a simple AMD system:
+Note that you can see optional imports at the bottom of the `configuration.nix` module, which you can import there as well. Here is what it looks like in my case, for a simple AMD system:
 ```nix
 { ... }: {
 	imports = [
 		# The main system configuration.
 		# Not importing it results in, well, no system.
-		../../global-modules.nix
+		../../configuration.nix
 
 		# The automatically-generated hardware configuration file.
 		# Not importing it results in, again, no system.
@@ -497,9 +457,9 @@ Note that you can see optional imports at the bottom of the `global-modules.nix`
 ```
 
 ### User name and title
-1. Open the `/mnt/etc/nixos/user/components.nix` module with your text editor:
+1. Open the `/mnt/etc/nixos/user/settings.nix` module with your text editor:
 ```shell
-<editor> /mnt/etc/nixos/user/components.nix
+<editor> /mnt/etc/nixos/user/settings.nix
 ```
 2. Change the username and title to your own. You may also wish to edit which additional groups your user is added to, or whatever other user-specific changes you want.
 3. Save the file and close it.
@@ -521,7 +481,7 @@ nix-channel --update
 ```
 5. Install the system with the following command, replacing `my-computer` with the computer name you previously chose. If you have low RAM, use an HDD, or have a slow CPU, this installation process will take a while.
 ```shell
-nixos-install -I nixos-config=/mnt/etc/nixos/hosts/my-computer/components.nix
+nixos-install -I nixos-config=/mnt/etc/nixos/computers/my-computer/settings.nix
 ```
 If it fails to build due to errors in the configuration, fix them, and try again. If the installation fails due to a package that fails to build, you may comment said package out until it is fixed in nixpkgs and try again.
 6. Once NixOS is installed, set your user's password, replacing `your-user-here` with the username you previously chose.
@@ -532,33 +492,10 @@ nixos-enter --root /mnt --command 'passwd your-user-here'
 
 ## Post-installation notes
 - You will need to bring your own user's files (or start fresh), and might need to set some settings in some parts of the system (e.g. Noctalia's wallpaper settings, etc). I have my own on a backup, which allows me to easily transfer over everything and have the same system on every computer I own.
-- When upgdating or upgrading NixOS, you will not have to manually type the full path to your device's configuration. Instead, if your default user shell stays FISH, you can simply use the provided shell abbreviations like `nix-update-now`, `nix-upgrade-boot` etc, and it will automatically point to the correct file on the computer, assuming your computer's name (hostname), directory its `components.nix` module resides in, are all named the same and located in the correct place.
+- When upgdating or upgrading NixOS, you will not have to manually type the full path to your device's configuration. Instead, if your default user shell stays FISH, you can simply use the provided shell abbreviations like `nix-update-now`, `nix-upgrade-boot` etc, and it will automatically point to the correct file on the computer, assuming your computer's name (hostname), directory its `settings.nix` module resides in, are all named the same and located in the correct place.
 - You may be very confused about some things within the desktop, this is almost to be expected, since you would be using **my** configuration tailored specifically towards **my** needs and desires. Again, this whole guide is more for me to remember and for you to take inspiration from, rather than a copy-and-paste command guide.
 - You can report any bugs and suggest features you may want, but I will most likely not offer support otherwise.
 - If you have a metered network connection, this is not for you. If you have a weak computer, this is not for you. If you are not me, this is probably not for you either.
 - Enjoy!
 
 </details>
-
-# Some helpful NixOS resources
-Help is available in:
-- The configuration.nix(5) man page
-- The on-device manual by running `nixos-help`
-- The online manual at https://nixos.org/manual/nixos/unstable/index.html
-- The NixOS Wiki at https://wiki.nixos.org
-- The Nix.dev documentation for the nix ecosystem at https://nix.dev
-
-A searchable list of available packages can be found here: \
-https://search.nixos.org/packages?channel=unstable
-
-A searchable list of available options can be found here: \
-https://search.nixos.org/options?channel=unstable
-
-Niri's documentation can be found here: \
-https://niri-wm.github.io/niri/index.html
-
-Noctalia's documentation can be found here: \
-https://docs.noctalia.dev/noctalia/
-
-Noctalia Greeter's documentation can be found here: \
-https://docs.noctalia.dev/greeter/

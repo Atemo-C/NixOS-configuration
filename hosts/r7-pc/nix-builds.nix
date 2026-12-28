@@ -1,3 +1,4 @@
+# This module is imported in `/etc/nixos/hosts/r7-pc/components.nix`.
 { ... }: { nix.settings = {
 	# Limit the amount of cores used when building NixOS.
 	# This is done to give some responsiveness and RAM back,

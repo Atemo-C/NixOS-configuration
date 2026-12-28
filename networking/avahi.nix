@@ -1,3 +1,4 @@
+# This module is imported in `/etc/nixos/global-modules.nix`.
 { ... }: { services.avahi = {
 	# Enable the Avahi daemon.
 	enable = true;
@@ -12,10 +13,10 @@
 		# Whether to disable publishing in general.
 		disable-publishing = false;
 
-		# Register mDNS address records for all local IP addresses.
+		# Whether to register mDNS address records for all local IP addresses.
 		publish-addresses = true;
 
-		# Register a service of type "_workstation_tcp" on the local LAN.
+		# Whether to register a service of type "_workstation_tcp" on the local LAN.
 		publish-workstation = true;
 	};
 }; }

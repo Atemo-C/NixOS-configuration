@@ -28,4 +28,11 @@
 		SUBSYSTEM=="block" ENV{ID_WWN}=="0x5000039ffbc08b6c",\
 		ENV{SYSTEMD_WANTS}="systemd-cryptsetup@1TB-HDD.service"
 	'';
+
+	# FISH shell abbreviations to backup to and from this disk.
+	programs.fish.shellAbbrs = {
+		backup = ''${pkgs.lib.getBin pkgs.rsync}/bin/rsync -av --progress -h --delete --delete-excluded --exclude-from="${config.users.users.${config.user.name}.home}/.exclude.txt" ${config.users.users.${config.user.name}.home}/ /run/media/${config.user.name}/1TB-HDD/Backup/'';
+
+		reverse-backup = ''${pkgs.lib.getBin pkgs.rsync}/bin/rsync -av --progress -h /run/media/${config.user.name}/1TB-HDD/Backup/ ${config.users.users.${config.user.name}.home}/'';
+	};
 }

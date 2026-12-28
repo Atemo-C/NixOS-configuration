@@ -1,28 +1,11 @@
-{ config, lib, pkgs, ... }: let prt = config.services.printing.enable; in {
-	# Simple scanning utility.
-	environment.systemPackages = lib.optional prt pkgs.simple-scan;
-
-	services.printing = {
-		# Whether to enable printing support through the CUPs daemon.
-		enable = true;
-
-		# Additional drivers to install.
-		drivers = with pkgs; [
-#			gutenprint                   # Drivers for many printers from many vendors.
-#			gutenprintBin                # Additional, binary-only drivers for some printers.
-			hplip                        # Drivers for HP printers.
-#			hplipWithPlugin              # Drivers for HP printers, with the proprietary plugin.
-#			postscript-lexmark           # Postscript drivers for Lexmark.
-#			samsung-unified-linux-driver # Proprietary Samsung Drivers.
-#			splix                        # Drivers for printers supporting SPL (Samsung Printer Language).
-#			brlaser                      # Drivers for some Brother printers.
-#			brgenml1lpr                  # Generic drivers for more Brother printers (Unfree).
-#			cnijfilter2                  # Drivers for some Canon Pixma devices (Unfree).
-#			epson-escpr2                 # Drivers for newer Epson devices.
-#			epson-escpr                  # Drivers for some other Epson devices.
-		];
-	};
+# Enabling printing/scanning support.
+# This module is imported in `/etc/nixos/global-modules.nix`.
+# Enable additional drivers with `services.printing.drivers` in your host's `printing.nix` module.
+# See https://wiki.nixos.org/wiki/Printing#Adding_printers for a list of available drivers.
+{ config, lib, ... }: {
+	# Enable printing support through the CUPS daemon.
+	services.printing.enable = true;
 
 	# Add the user to the `lp` and `scanner` groups.
-	users.users.${config.user.name}.extraGroups = lib.optionals prt [ "lp" "scanner" ];
+	users.users.${config.user.name}.extraGroups = lib.optionals config.services.printing.enable [ "lp" "scanner" ];
 }

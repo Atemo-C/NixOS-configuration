@@ -1,3 +1,4 @@
+# This module is imported in `/etc/nixos/global-modules.nix`.
 { pkgs, ... }: { boot = {
 	# Linux Kernel package to use.
 	kernelPackages = pkgs.linuxPackages_zen;

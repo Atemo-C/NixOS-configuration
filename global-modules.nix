@@ -1,138 +1,130 @@
-# This module must be imported in your device's `settings.nix` module.
-# `/etc/nixos/computers/<your-computer>/settings.nix`.
-# Otherwise, no system!
-
+# This module imports all other modules used to create the general desktop experience.
+# This module must be imported in your host's `components.nix` module,
+# unless you intend on having a specific host have a different configuration.
 { ... }: { imports = [
-	# Below is a list of modules that apply across all systems.
-
 	# Disko for fully declarative disk configuration.
 	"${builtins.fetchTarball "https://github.com/nix-community/disko/archive/master.tar.gz"}/module.nix"
 
-	# This module allows defining which GPU your system is using.
-	# `hardware.activeGpu` should be set in your device's `gpu.nix` module,
-	# at `/etc/nixos/computers/<your-computer>/gpu.nix`, and the `gpu.nix` module
-	# should be imported in your device's `settings.nix` module.
-	./extra-modules/config/gpu-check.nix
+	# Limine bootloader.
+	./boot/limine.nix
 
-	# These modules configure a fully working Niri + Noctalia desktop.
+	# Plymouth boot splash screen.
+	./boot/plymouth.nix
+
+	# Kernel to use, boot timeout, kernel parameters…
+	./boot/settings.nix
+
+	# Niri Wayland compositor.
 	./desktop/niri/niri.nix
-	./desktop/noctalia/shell.nix
+
+	# Noctalia greeter (Display/Login manager).
 	./desktop/noctalia/greeter.nix
 
-	# This module applies your keyboard layout settings globally.
-	# Your keyboard layout should be set in your device's `input.nix` module,
-	# at `/etc/nixos/computers/<your-computer>/input.nix`, and the `input.nix` module
-	# should be imported in your device's `settings.nix` module.
-	./input/keyboard-layout.nix
+	# Noctalia desktop shell.
+	./desktop/noctalia/shell.nix
 
-	# Various input utilities.
-	./input/utilities.nix
+	# Module that lets the user define their GPU.
+	# For better and more tailored software support.
+	./extra-modules/gpu-check.nix
+
+	# Module that lets the user define their username and title.
+	# Both of these options can be set in the `/etc/nixos/user/settings.nix` module.
+	./extra-modules/name-module.nix
+
+	# Module that lets the user define their primary network interface.
+	# For network configuration in some software.
+	./extra-modules/network-interface.nix
+
+	# Apply keyboard layout configuration across the system.
+	# The keyboard layout must be set in your host's `input.nix` module.
+	./input/keyboard-layout.nix
 
 	# Avahi configuration.
 	./networking/avahi.nix
 
-	# Blocky boot specialisation.
+	# Blocky ad/tracker/etc network blocker.
 	./networking/blocky.nix
 
 	# NetworkManager configuration.
 	./networking/networkmanager.nix
 
-	# Programs to install across the system, arranged by categories.
-	./programs/3d.nix
-	./programs/accessories.nix
-	./programs/android.nix
-	./programs/gaming.nix
-	./programs/internet.nix
-	./programs/multimedia.nix
-	./programs/office.nix
-	./programs/shell-utilities.nix
-	./programs/system-info.nix
-	./programs/terminal-emulator.nix
-	./programs/text.nix
+	# Programs shared across all systems.
+	./programs/global/3d.nix
+	./programs/global/accessories.nix
+	./programs/global/android.nix
+	./programs/global/audio.nix
+	./programs/global/file-management.nix
+	./programs/global/images.nix
+	./programs/global/input.nix
+	./programs/global/internet.nix
+	./programs/global/multimedia.nix
+	./programs/global/office.nix
+	./programs/global/shell-utilities.nix
+	./programs/global/system-info.nix
+	./programs/global/terminal-emulator.nix
+	./programs/global/text.nix
+	./programs/global/video.nix
 
-	# Non-device-specific file management software and tools.
-	./storage/file-management.nix
-
-	# ZRAM swap configuration.
-	./system/zram.nix
-
-	# Boot configuration.
-	./system/boot.nix
-
-	# Security configuration.
-	./system/security.nix
-
-	# Power configuration.
-	./system/power.nix
-
-	# Various Nix-related settings.
-	./system/nix-settings.nix
-
-	# System locale/language configuration.
-	./system/locale.nix
+	# Global Disko configuartion.
+	./storage/disko-global.nix
 
 	# Audio configuration.
 	./system/audio.nix
 
-	# OpenSSH configuration.
-	./system/ssh.nix
+	# Language, date & time configuartion.
+	./system/locale.nix
 
-	# Printing configuration.
-	# Currently, this is global, but it may be split in different
-	# modules (generic printing support, scanning, drivers, etc),
-	# which would then have to be imported in your device's `settings.nix` module.
-	#
-	# This may be done at a later date.
+	# Nix settings and utilities.
+	./system/nix-settings.nix
+
+	# Proprietary NVIDIA GPU configuration for the Turing and later generations.
+	# To use them, you must set `hardware.activeGpu = "nvidia";` in your host's `gpu.nix` module.
+	./system/nvidia.nix
+
+	# Optional settings to replace default suspend utilities with tools provided by `pmutils`.
+	# By default, they are all disabled; Use them on computers where default suspend does not work.
+	# (For example, revisions of the ThinkPad L510 laptop.)
+	./system/pmutils.nix
+
+	# Power management utilities and settings.
+	./system/power.nix
+
+	# Printing and scanning support.
 	./system/printing.nix
 
-	# Font configuration.
+	# Security settings and privilege escalation mechanisms configuration.
+	./system/security.nix
+
+	# OpenSSH settings.
+	./system/ssh.nix
+
+	# Storage configuration and services.
+	./system/storage.nix
+
+	# ZRAM swap configuration.
+	./system/zram.nix
+
+	# Theming modules.
 	./theming/fonts.nix
-
-	# Graphical program theming.
 	./theming/programs.nix
-
-	# Colors in the terminal emulator of choice and in the TTY.
 	./theming/terminal-colors.nix
 
-	# User settings.
+	# Define the user name, groups, and other settings.
 	./user/settings.nix
 
-	# User's shell settings.
+	# Define the user's shell and shell options.
 	./user/shell.nix
-
-/*
-	Below is a list of modules that do not apply across all systems by default.
-	They must be imported in your device's `settings.nix` module,
-	or other relevant computer modules, if you want them.
-
-	# Proprietary NVIDIA GPU support (1630 and higher).
-	# This one should be in your device's `gpu.nix` module.
-	./extra-modules/nvidia.nix
-
-	# Replace standard suspend commands with pmutils commands.
-	# This can be useful on older, buggier firmwares (e.g. ThinkPad L510).
-	./programs/pmutils.nix
-
-	# Convert the MiDiPLUS SmartPAD into a full macro pad.
-	# The hardware identifiers must be changed to your own's.
-	./scripts/midiplus-smartpad-macropad.nix
-
-	# Use the OpenTabletDriver to manage graphical tablets.
-	./input/opentabletdriver.nix
-
-	# Full support for ZSA keyboards.
-	./input/zsa.nix
-
-	# Bluetooth support.
-	./system/bluetooth.nix
-
-	# Virt-Manager support (host).
-	./virtualisation/virt-manager.nix
-
-	# Waydroid support (host).
-	./virtualisation/waydroid.nix
-
-	# Libvirt additions (guest).
-	./virtualisation/guest/libvirt.nix
-*/
 ]; }
+
+# Below are other modules that can be imported in your host's `components.nix` module:
+# • `/etc/nixos/input/midiplus-smartpad-macropad.nix.nix`
+# • `/etc/nixos/input/opentabletdriver.nix.nix`
+# • `/etc/nixos/input/zsa.nix`
+# • `/etc/nixos/programs/host-specific/3d.nix`
+# • `/etc/nixos/programs/host-specific/gaming.nix`
+# • `/etc/nixos/system/amdgpu-overclocking.nix`
+# • `/etc/nixos/virtualisation/libvirt-bridge.nix`
+# • `/etc/nixos/virtualisation/virt-manager.nix`
+# • `/etc/nixos/virtualisation/waydroid.nix`
+# • `/etc/nixos/virtualisation/guest/libvirt.nix`
+# Some other modules present in the configuration are imported into other relevant modules.

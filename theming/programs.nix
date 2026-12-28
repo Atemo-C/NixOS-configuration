@@ -1,3 +1,4 @@
+# This module is imported in `/etc/nixos/global-modules.nix`.
 { config, lib, pkgs, ... }: let
 	# Configuration shortcuts for theming.
 	theme = {

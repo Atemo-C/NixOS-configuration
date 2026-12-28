@@ -1,3 +1,4 @@
+# This module is imported in `/etc/nixos/hosts/r7-pc/components.nix`.
 { config, lib, ... }: let
 	# Settings for the Acer XV242Y.
 	acer-xv242y = {
@@ -63,30 +64,30 @@ in {
 
 	# Display configuration for the Niri Wayland compositor.
 	environment.etc."nixos/desktop/niri/configuration/output.kdl".text = ''
-// This file is for the r7-pc host in this configuration.
-// /etc/nixos/hosts/r7-pc/displays.nix
-output "${acer-xv242y.name}" {
-	// Resolution and refresh rate.
-	mode "${toString acer-xv242y.width}x${toString acer-xv242y.height}@${toString acer-xv242y.rate.exact}"
+		// This file is for the r7-pc host in this configuration.
+		// /etc/nixos/hosts/r7-pc/display.nix
+		output "${acer-xv242y.name}" {
+			// Resolution and refresh rate.
+			mode "${toString acer-xv242y.width}x${toString acer-xv242y.height}@${toString acer-xv242y.rate.exact}"
 
-	// Variable refresh rate on demand.
-	variable-refresh-rate on-demand=true
+			// Variable refresh rate on demand.
+			variable-refresh-rate on-demand=true
 
-	// Focus this monitor on startup.
-	focus-at-startup
+			// Focus this monitor on startup.
+			focus-at-startup
 
-	// Position of the monitor.
-	position x=0 y=0
-}
+			// Position of the monitor.
+			position x=0 y=0
+		}
 
-output "${dell-e207wfp.name}" {
-	// Resolution and refresh rate.
-	mode "${toString dell-e207wfp.width}x${toString dell-e207wfp.height}@${toString dell-e207wfp.rate.exact}"
+		output "${dell-e207wfp.name}" {
+			// Resolution and refresh rate.
+			mode "${toString dell-e207wfp.width}x${toString dell-e207wfp.height}@${toString dell-e207wfp.rate.exact}"
 
-	// Position of the monitor.
-	position x=${toString acer-xv242y.width} y=0
-}
-'';
+			// Position of the monitor.
+			position x=${toString acer-xv242y.width} y=0
+		}
+	'';
 
 	# Display configuration for the dedicated GameScope session.
 	# The single main monitor is preferred and configured.

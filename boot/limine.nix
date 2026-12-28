@@ -1,11 +1,12 @@
+# This module is imported in `/etc/nixos/global-modules.nix`.
 { lib, ... }: { boot.loader.limine = {
 	# Enable the Limine bootloader.
 	enable = true;
 
-	# Enable BIOS support.
+	# Enable BIOS boot support.
 	biosSupport = true;
 
-	# Enable EFI support.
+	# Enable EFI boot support.
 	efiSupport = true;
 
 	# Install the Limine EFI files as removable.
@@ -15,7 +16,7 @@
 	partitionIndex = 1;
 
 	# Maximug number of latest NixOS generations to keep in the boot menu.
-	# Keeping this lower can prevent the `/boot` partition from running out of disk space.
+	# Keeping this lower can prevent the `/boot` partition from running out of space.
 	maxGenerations = 5;
 
 	style = {

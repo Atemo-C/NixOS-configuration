@@ -1,3 +1,4 @@
+# This module is imported in `/etc/nixos/hosts/r7-pc/components.nix`.
 { ... }: {
 	imports = [
 		# OpenTabletDriver for drawing tablets.
@@ -7,7 +8,7 @@
 		../../input/zsa.nix
 
 		# Utility to convert a MiDiPLUS SmartPAD into a full macropad.
-		../../extra-modules/scripts/midiplus-smartpad-macropad.nix
+		../../input/midiplus-smartpad-macropad.nix
 	];
 
 	# Keyboard layout configuration on this system.

@@ -13,11 +13,18 @@
 	./storage/PS4-HDD.nix
 	./storage/1TB-HDD.nix
 
+	# Additional package groups to install.
+	../../programs/host-specific/3d.nix
+	../../programs/host-specific/gaming.nix
+
 	# Display configuration.
 	./display.nix
 
 	# GPU configuration and utilities.
 	./gpu.nix
+
+	# AMD GPU overclocking support.
+	../../system/amdgpu-overclocking.nix
 
 	# Input devices and keyboard layout.
 	./input.nix

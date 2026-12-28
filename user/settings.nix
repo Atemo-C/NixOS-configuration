@@ -1,7 +1,5 @@
+# This module is imported in `/etc/nixos/global-modules.nix`.
 { config, ... }: {
-	# Import the module to set the user's name and title globally.
-	imports = [ ../extra-modules/config/username.nix ];
-
 	user = {
 		# The username of the user. [a-Z] [0-9] [-]
 		name = "atemo";
