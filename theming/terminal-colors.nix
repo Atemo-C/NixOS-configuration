@@ -1,3 +1,4 @@
+# This module is imported in `/etc/nixos/global-modules.nix`.
 { ... }: let
 	# Define the list of colors shared across terminals.
 	background = "000000";    foreground = "eeeeee";

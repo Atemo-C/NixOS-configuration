@@ -1,3 +1,4 @@
+# This module is imported in `/etc/nixos/global-modules.nix`.
 { config, lib, pkgs, ... }: {
 	# Enable the Niri Wayland compositor.
 	programs.niri.enable = true;

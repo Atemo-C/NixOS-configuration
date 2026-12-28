@@ -1,3 +1,5 @@
+// Bindings.
+// This file originates from `/etc/nixos/desktop/niri/configuration/`.
 binds {
 	// Switch between keyboard layouts.
 	Super+L repeat=false { spawn-sh "niri msg action switch-layout next"; }
@@ -221,10 +223,10 @@ binds {
 	Alt+Shift+E repeat=false { spawn-sh "noctalia msg panel-toggle launcher /emo"; }
 
 	// Select from the clipboard.
-	Super+Shift+V repeat=false { spawn-sh "noctalia msg panel-toggle clipboard"; }
+	Super+V repeat=false { spawn-sh "noctalia msg panel-toggle clipboard"; }
 
 	// Open a permanent "clipboard" file.
-	Alt+Shift+V repeat=false { spawn-sh "xdg-terminal-exec $EDITOR $HOME/Documents/Clipboard.txt"; }
+	Super+Shift+V repeat=false { spawn-sh "xdg-terminal-exec $EDITOR $HOME/Documents/Clipboard.txt"; }
 
 	// Exit out of Niri.
 	Super+Shift+E   repeat=false { quit; }

@@ -1,14 +1,10 @@
+# Enable ZRAM (in-memory compressed swap space).
+# This module is imported in `/etc/nixos/global-modules.nix`.
+# Settings like `memoryPercent` and `algorithm` should be defined in your host's `zram.nix` module.
 { ... }: { zramSwap = {
-	# Whether to enable in-memory compressed swap space provided by zram.
+	# Enable the ZRAM swap.
 	enable = true;
 
-	# Compression algorithm zram should use.
-	algorithm = "zstd lz4 (type=huge)";
-
-	# Maximum total amount of memory that can be stored in the zram swap devices.
-	memoryPercent = 75;
-
-	# Priority of the zram swap devices.
-	# It should be a number higher than the priority of disk-based swap devices.
+	# Set the ZRAM swap device at a higher priority than the disk-based swap.
 	priority = 100;
 }; }

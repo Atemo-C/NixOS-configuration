@@ -1,3 +1,4 @@
+# This module can be imported in your host's `components.nix` module.
 { config, lib, pkgs, ... }: {
 	virtualisation.waydroid = {
 		# Whether to enable the Waydroid Android emulator.

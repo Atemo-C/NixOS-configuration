@@ -1,2 +1,2 @@
-# Whether to enable the OpenTabletDriver and blacklist conflicting modules.
+# This module can be imported in your host's `input.nix` module.
 { ... }: { hardware.opentabletdriver.enable = true; }

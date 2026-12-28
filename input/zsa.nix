@@ -1,13 +1,14 @@
+# This module can be imported in your host's `input.nix` module.
 { config, lib, pkgs, ... }: {
 	environment.systemPackages = lib.optionals config.hardware.keyboard.zsa.enable (with pkgs; [
 		# Graphical utility for ZSA keyboards.
 		keymapp
 
-		# CLI tool to flash firmware onto mechanical keyboards like ZSA's.
+		# CLI tool to flash firmware onto mechanical keyboard like ZSA's.
 		wally-cli
 	]);
 
-	# Whether to enable udev rules for keyboards from ZSA.
-	# This is necessary to make the above programs (and more) work.
+	# Enable udev rules for ZSA keyboards.
+	# This is necessary to make the above programs and more work properly.
 	hardware.keyboard.zsa.enable = true;
 }

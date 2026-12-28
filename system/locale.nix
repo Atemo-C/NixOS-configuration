@@ -1,19 +1,20 @@
+# This module is imported in `/etc/nixos/global-modules.nix`.
 { pkgs, ... }: {
-	i18n = {
+	i18n = rec {
 		# Default locale of the system.
 		defaultLocale = "en_GB.UTF-8";
 
 		# Extra locale settings for specific elements.
-		extraLocaleSettings = rec {
+		extraLocaleSettings = {
 			LC_ADDRESS = "fr_FR.UTF-8";
-			LC_IDENTIFICATION = LC_ADDRESS;
-			LC_MEASUREMENT = LC_ADDRESS;
-			LC_MONETARY = LC_ADDRESS;
-			LC_NAME = LC_ADDRESS;
-			LC_NUMERIC = LC_ADDRESS;
-			LC_PAPER = LC_ADDRESS;
-			LC_TELEPHONE = LC_ADDRESS;
-			LC_TIME = "en_GB.UTF-8";
+			LC_IDENTIFICATION = defaultLocale;
+			LC_MEASUREMENT = defaultLocale;
+			LC_MONETARY = defaultLocale;
+			LC_NAME = defaultLocale;
+			LC_NUMERIC = defaultLocale;
+			LC_PAPER = defaultLocale;
+			LC_TELEPHONE = defaultLocale;
+			LC_TIME = defaultLocale;
 		};
 	};
 

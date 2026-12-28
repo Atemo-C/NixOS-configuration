@@ -1,14 +1,13 @@
-{ ... }: {
-	security = {
-		# Whether to enable `sudo`.
-		sudo.enable = false;
+# This module is imported in `/etc/nixos/global-modules.nix`.
+{ ... }: { security = {
+	# Disable `sudo`.
+	sudo.enable = false;
 
-		run0 = {
-			# Whether to enable `run0`.
-			enable = true;
+	run0 = {
+		# Enable `run0`.
+		enable = true;
 
-			# Whether to alias `sudo` to `run0`.
-			enableSudoAlias = true;
-		};
+		# Alias `sudo` to `run0`.
+		enableSudoAlias = true;
 	};
-}
+}; }

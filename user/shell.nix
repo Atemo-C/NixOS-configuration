@@ -1,3 +1,4 @@
+# This module is imported in `/etc/nixos/global-modules.nix`.
 { config, lib, pkgs, ... }: {
 	# The path to the user's default shell.
 	# The default system shell remains unchanged.

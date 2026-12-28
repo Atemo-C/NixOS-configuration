@@ -1,3 +1,4 @@
+# This module is imported in `/etc/nixos/global-modules.nix`.
 { config, lib, ... }: {
 	programs.noctalia = {
 		# Enable the Noctalia desktop shell.

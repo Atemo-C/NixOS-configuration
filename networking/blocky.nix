@@ -1,4 +1,4 @@
-# Secondary boot specialization with built-in network ad/tracker/malware blocking.
+# This module is imported in `/etc/nixos/global-modules.nix`.
 { config, lib, ... }: { specialisation.blocky.configuration = {
 	services.blocky = lib.mkIf config.networking.networkmanager.enable {
 		# Enable the Blocky DNS proxy as ad blocker and more.

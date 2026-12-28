@@ -1,3 +1,4 @@
+# This module is imported in `/etc/nixos/global-modules.nix`.
 { pkgs, ... }: { fonts = {
 	# Enable a basic set of fonts providing a reasonable coverage of Unicode.
 	enableDefaultPackages = true;
