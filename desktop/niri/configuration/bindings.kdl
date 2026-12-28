@@ -107,8 +107,8 @@ binds {
 	Super+Shift+Plus { set-window-height "+1"; }
 
 	// Move the focused window in and out of a column.
-	Mod+Alt+Left { consume-or-expel-window-left; }
-	Mod+Alt+Right { consume-or-expel-window-right; }
+	Super+Alt+Left { consume-or-expel-window-left; }
+	Super+Alt+Right { consume-or-expel-window-right; }
 
 	// Toggle floating mode for the current window.
 	Super+F repeat=false { toggle-window-floating; }
@@ -141,7 +141,7 @@ binds {
 	Super+Space repeat=false { toggle-overview; }
 
 	// Toggle tabbed column display mode.
-	Mod+W repeat=false { toggle-column-tabbed-display; }
+	Super+W repeat=false { toggle-column-tabbed-display; }
 
 	// Close the active window.
 	Super+Shift+C repeat=false { close-window; }
