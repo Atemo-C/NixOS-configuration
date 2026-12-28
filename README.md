@@ -1,4 +1,4 @@
-![Screenshot of my main workstation running this NixOS configuration](./desktop.webp)
+![Screenshot of my main workstation running this NixOS configuration](./Desktop.webp)
 Wallpaper by **Mikael Gustafsson**.
 
 ---
