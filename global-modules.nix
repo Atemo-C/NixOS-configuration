@@ -68,6 +68,9 @@
 	# Global Disko configuartion.
 	./storage/disko-global.nix
 
+	# Storage configuration and services.
+	./storage/storage.nix
+
 	# Audio configuration.
 	./system/audio.nix
 
@@ -97,9 +100,6 @@
 
 	# OpenSSH settings.
 	./system/ssh.nix
-
-	# Storage configuration and services.
-	./system/storage.nix
 
 	# ZRAM swap configuration.
 	./system/zram.nix

@@ -64,6 +64,88 @@
 		XDG_VIDEOS_DIR="${config.users.users.${config.user.name}.home}/Videos"
 '';
 
+	# Shell abbreviations for simple file management operations.
+	# This requires the `lsd` package to be installed (in `/etc/nixos/programs/global/file-management.nix`).
+	programs.fish.shellAbbrs = lib.mkIf (lib.elem pkgs.lsd config.environment.systemPackages) rec {
+		# List.
+		l = "lsd --group-dirs first";
+		list = l;
+
+		# List all.
+		la = "lsd --group-dirs first -A";
+		list-all = la;
+
+		# List long.
+		ll = "lsd --group-dirs first -l";
+		list-long = ll;
+
+		# List tree.
+		lt = "lsd --group-dirs first --tree";
+		list-tree = lt;
+
+		# List recursive.
+		lr = "lsd --group-dirs first --recursive";
+		list-recursive = lr;
+
+		# List all+long.
+		lal = "lsd --group-dirs first -Al";
+		lla = lal;
+		list-all-long = lal;
+		list-long-all = lal;
+
+		# List all+tree.
+		lat = "lsd --group-dirs first -A --tree";
+		lta = lat;
+		list-all-tree = lat;
+		list-tree-all = lat;
+
+		# List all+recursive.
+		lar = "lsd --group-dirs first -A --recursive";
+		lra = lar;
+		list-all-recursive = lar;
+		list-recursive-all = lar;
+
+		# List long+tree.
+		llt = "lsd --group-dirs first -l --tree";
+		ltl = llt;
+		list-long-tree = llt;
+		list-tree-long = llt;
+
+		# List long+recursive.
+		llr = "lsd --group-dirs first -l --recursive";
+		lrl = llr;
+		list-long-recursive = llr;
+		list-recursive-long = llr;
+
+		# List all+long+tree.
+		lalt = "lsd --group-dirs first -Al --tree";
+		latl = lalt;
+		llta = lalt;
+		llat = lalt;
+		ltla = lalt;
+		ltal = lalt;
+		list-all-long-tree = lalt;
+		list-all-tree-long = lalt;
+		list-long-tree-all = lalt;
+		list-long-all-tree = lalt;
+		list-tree-long-all = lalt;
+		list-tree-all-long = lalt;
+
+		# List all+long+recursive.
+		lalr = "lsd --group-dirs first -Al --recursive";
+		larl = lalr;
+		llra = lalr;
+		llar = lalr;
+		lrla = lalr;
+		lral = lalr;
+		list-all-long-recursive = lalr;
+		list-all-recursive-long = lalr;
+		list-long-recursive-all = lalr;
+		list-long-all-recursive = lalr;
+		list-recursive-long-all = lalr;
+		list-recursive-all-long = lalr;
+	};
+
 	# Link file management configuration files to the user's home directory.
 	systemd.user.tmpfiles.users.${config.user.name}.rules = [
 		# Default programs to start when opening a file.
