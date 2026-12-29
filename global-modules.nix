@@ -59,6 +59,7 @@
 	./programs/global/internet.nix
 	./programs/global/multimedia.nix
 	./programs/global/office.nix
+	./programs/global/printing.nix
 	./programs/global/shell-utilities.nix
 	./programs/global/system-info.nix
 	./programs/global/terminal-emulator.nix
