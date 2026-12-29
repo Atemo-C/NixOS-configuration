@@ -9,7 +9,7 @@
 	# Disk partitioning with Disko.
 	./disko.nix
 
-	# BIOS boot device to use.
+	# BIOS boot device to use when booting in BIOS mode.
 	./boot.nix
 
 	# Input devices and keyboard layout.
