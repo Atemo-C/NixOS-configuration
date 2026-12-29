@@ -1,3 +1,4 @@
+# This module is imported in `/etc/nixos/hosts/thinkpad-l510/components.nix`.
 { ... }: {
 	# ZSA keyboard support.
 	imports = [ ../../input/zsa.nix ];
