@@ -17,7 +17,7 @@
 		gifsicle
 
 		# GIF encoder based on libimagequant (pngquant).
-#		gifski
+		gifski
 
 		# GNU Image Manipulation Program.
 		gimp
