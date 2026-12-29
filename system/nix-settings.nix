@@ -53,7 +53,7 @@
 		rollback-nix-now = nix-rollback-now;
 
 		# Rollback to the previous generation on next reboot.
-		nix-rollback-boot = "run0 nixos-rebuild boot --rollbcak --quiet --log-format bar-with-logs";
+		nix-rollback-boot = "run0 nixos-rebuild boot --rollback --quiet --log-format bar-with-logs";
 		rollback-nix-boot = nix-rollback-boot;
 
 		# Erase all previous generations and other paths in the Nix store.
@@ -61,7 +61,7 @@
 		clean-nix = nix-clean;
 
 		# Build a temporary generation and switch to it immediately.
-		nix-test = ''set -x CURRENTDIR $(pwd) && cd /tmp/ && run0 nixos-rebuild test --quiet --log-format bar-with-logs; cd "$CURRENTDIR'';
+		nix-test = ''set -x CURRENTDIR $(pwd) && cd /tmp/ && run0 nixos-rebuild test --quiet --log-format bar-with-logs; cd "$CURRENTDIR"'';
 		test-nix = nix-test;
 
 		# Build a NixOS ISO with a correct Nix module in the current directory.
@@ -76,5 +76,5 @@
 	system.stateVersion = "26.11";
 
 	# Give the user ownership of the `/etc/nixos/` directory and all its files.
-	systemd.tmpfiles.rules = [ "Z /etc/nixos 0755 ${config.user.name} users - -" ];
+	systemd.tmpfiles.rules = [ "Z /etc/nixos - ${config.user.name} users - -" ];
 }
