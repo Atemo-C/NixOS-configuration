@@ -32,7 +32,6 @@
 		aspellDicts.en
 		aspellDicts.eo
 		aspellDicts.fr
-		aspellDicts.uk
 
 		hunspellDicts.en_GB-ize
 		hunspellDicts.en_US
