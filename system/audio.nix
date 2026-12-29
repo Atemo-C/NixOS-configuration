@@ -1,5 +1,5 @@
 # This module is imported in `/etc/nixos/global-modules.nix`.
-{ config, lib, pkgs, ... }: lib.mkIf config.services.pipewire.enable {
+{ config, lib, ... }: lib.mkIf config.services.pipewire.enable {
 	# Enable the playerctld daemon for media control.
 	services.playerctld.enable = true;
 

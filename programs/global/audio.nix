@@ -1,5 +1,5 @@
 # This module is imported in `/etc/nixos/global-modules.nix`.
-{ config, lib, pkgs, ... }: {
+{ pkgs, ... }: {
 	environment.systemPackages = with pkgs; [
 		# Utilities for ALSA.
 		alsa-utils
@@ -24,7 +24,7 @@
 	];
 
 	# Shell abbreviations to play online audio feeds.
-	# This requires `mpv`, which is to be installed in the `/etc/nixos/programs/multimedia.nix` module.
+	# This requires `mpv`, which can be installed in the `/etc/nixos/programs/global/multimedia.nix` module.
 	programs.fish.shellAbbrs = (
 		let mpv-ytb = ''mpv --no-video "https://www.youtube.com/watch?v="'';
 		streams = [
