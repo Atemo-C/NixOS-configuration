@@ -1,4 +1,3 @@
-# ZRAM configuration for the `r7-pc` host.
 # This module is imported in `/etc/nixos/hosts/r7-pc/components.nix`.
 { ... }: { zramSwap = {
 	# Compression algorithm ZRAM should use.
