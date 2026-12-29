@@ -26,7 +26,7 @@
 	# Shell abbreviations to play online audio feeds.
 	# This requires `mpv`, which can be installed in the `/etc/nixos/programs/global/multimedia.nix` module.
 	programs.fish.shellAbbrs = (
-		let mpv-ytb = ''mpv --no-video "https://www.youtube.com/watch?v="'';
+		let mpv-ytb = ''mpv --no-video "https://www.youtube.com/watch?v='';
 		streams = [
 			{ name = "lofi-synthwave";  id = "4xDzrJKXOOY"; }
 			{ name = "lofi-escape";     id = "S_MOd40zlYU"; }
