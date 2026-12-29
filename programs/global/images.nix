@@ -73,13 +73,13 @@
 
 		# Losslessly convert all JPEG images to JPEG XL ones in the current directory.
 		# The original files are kept.
-		jpg-jxl = "parallel cjxl -q 100 -e 8 '{}' '{.}'.jxl ::: *.jp{,e}g";
-		jpg-jxl-recursive = "parallel cjxl -q 100 -e 9 '{}' '{.}'.jxl ::: **/*.jp{,e}g";
+		jpg-jxl = "parallel cjxl --lossless_jpeg -e 8 '{}' '{.}'.jxl ::: *.jp{,e}g";
+		jpg-jxl-recursive = "parallel cjxl --lossless_jpeg -e 8 '{}' '{.}'.jxl ::: **/*.jp{,e}g";
 
 		# Losslessly convert all PNG images to JPEG XL ones in the current directory.
 		# The original files are kept.
-		png-jxl = "parallel cjxl -q 100 -e 8 '{}' '{.}'.jxl ::: *.png";
-		png-jxl-recursive = "parallel cjxl -q 100 -e 9 '{}' '{.}'.jxl ::: **/*.png";
+		png-jxl = "parallel cjxl --lossless_jpeg -e 8 '{}' '{.}'.jxl ::: *.png";
+		png-jxl-recursive = "parallel cjxl --lossless_jpeg -e 8 '{}' '{.}'.jxl ::: **/*.png";
 
 		# Losslessly convert JPEG XL images to PNG ones in the current directory.
 		# The original files are kept.
