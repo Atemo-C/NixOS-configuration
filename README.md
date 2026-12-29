@@ -26,7 +26,9 @@ The usage of the `nixos-unstable-small` channel makes this configuration unsuita
 - Using the `nixos-unstable` channel instead, to avoid more software compilation
 - Replacing most graphical programs with Flatpaks or AppImages
 - Building the NixOS configuration from a more powerful remote builder
-- Having a large and fast swap space available.
+- Having a large and fast swap space available
+- Limiting the number of builds and CPU cores used by said builds with the `nix.settings.cores` and `nix.settings.max-jobs` settings
+- Having `zram` swap configured to fit your hardware optimally.
 
 I use this configuration on weaker hardware than what I have listed, so, it is definitely possible, though the experience might not be very pleasant during NixOS rebuilds. Trust me, I wish it would be lighter as well.
 
