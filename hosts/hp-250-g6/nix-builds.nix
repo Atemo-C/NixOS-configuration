@@ -10,4 +10,8 @@
 	# programs compile one by one cleanly as well.
 	# Not optimal for faster rebuilds.
 	max-jobs = 1;
+
+	# Add the `r7-pc` host as a trusted Nix binary cache.
+	extra-substituters = [ "http://192.168.1.118" ];
+	extra-trusted-public-keys = [ "r7-pc-cache:EPtUIXpfEbSM8pAmro5u/wuw+DjZlQyJ4nW4j/WSuO8=" ];
 }; }

@@ -12,6 +12,9 @@
 	# BIOS boot device to use when booting in BIOS mode.
 	./boot.nix
 
+	# Local Nix binary cache.
+	./harmonia.nix
+
 	# Other optional storage devices in the system.
 	./storage/PS4-HDD.nix
 	./storage/1TB-HDD.nix
