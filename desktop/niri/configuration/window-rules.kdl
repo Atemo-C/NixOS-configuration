@@ -12,14 +12,6 @@ window-rule {
 	open-floating true
 }
 
-// Floating window settings for Noctalia.
-window-rule {
-	match app-id="dev.noctalia.Noctalia"
-	open-floating true
-	default-column-width { fixed 1080; }
-	default-window-height { fixed 920; }
-}
-
 // Float all Qbittorrent windows except for the main one.
 window-rule {
 	match app-id=r#"org.qbittorrent.qBittorrent"#
