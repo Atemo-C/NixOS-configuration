@@ -20,5 +20,5 @@
 
 	# Open the relevant firewall port to allow the cache to be shared around.
 	networking.firewall.allowedTCPPorts = lib.optional
-	(config.services.caddy.enable && config.services.caddy.enable) 80;
+	(config.services.caddy.enable && config.services.harmonia.cache.enable) 80;
 }
