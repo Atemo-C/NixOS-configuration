@@ -26,6 +26,8 @@ The usage of the `nixos-unstable-small` channel makes this configuration unsuita
 - Using the `nixos-unstable` channel instead, to avoid more software compilation
 - Replacing most graphical programs with Flatpaks or AppImages
 - Building the NixOS configuration from a more powerful remote builder
+- Having a local Nix binary cache with a more powerful host that has already built everything
+	(Both of the above options are life saviors for weaker hardware)
 - Having a large and fast swap space available
 - Limiting the number of builds and CPU cores used by said builds with the `nix.settings.cores` and `nix.settings.max-jobs` settings
 - Having `zram` swap configured to fit your hardware optimally.
@@ -57,6 +59,7 @@ https://github.com/noctalia-dev/noctalia-greeter
 
 ### Wayland compositor
 Niri is the Wayland compositor. It is relatively lightweight, snappy, easy, full-featured, and the scrollable-tiling model is too enjoyable to live without. In addition, I also use the Oniri program, which automatically maximizes a window when it is the only one present on a workspace. I package Oniri myself as a standard Nix package in this configuration. \
+However, note that Niri may not work on very old computers that do not support more "modern" GL features. For example, this is the case for my old ThinkPad L510, which can start Niri but no longer render it. \
 https://github.com/niri-wm/niri \
 https://github.com/Antiz96/oniri \
 [`desktop/niri/packages/oniri.nix`](./desktop/niri/packages/oniri.nix)
