@@ -2,7 +2,7 @@
 { pkgs, ... }: {
 	environment.systemPackages = with pkgs; [
 		# Run certain Windows programs in isolated WINE prefixes (bottles).
-		bottles
+		(bottles.override { removeWarningPopup = true; })
 
 		# Offline password manager.
 		keepassxc
