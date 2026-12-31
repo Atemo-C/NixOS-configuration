@@ -1,6 +1,9 @@
 # This module is imported in `/etc/nixos/global-modules.nix`.
 { pkgs, ... }: {
 	environment.systemPackages = with pkgs; [
+		# Run certain Windows programs in isolated WINE prefixes (bottles).
+		bottles
+
 		# Offline password manager.
 		keepassxc
 
