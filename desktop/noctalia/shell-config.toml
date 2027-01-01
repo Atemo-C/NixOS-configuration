@@ -425,6 +425,7 @@ icon_color = "primary"
 [widget.media]
 hide_when_no_media = true
 max_length = 145
+peek = true
 show_progress = true
 title_scroll = "on_hover"
 

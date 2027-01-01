@@ -1,0 +1,92 @@
+# This file originates from `/etc/nixos/desktop/noctalia/shell/configuration/bar.toml`.
+
+[bar.default]
+# Widgets in the left of the bar.
+start = [
+	"launcher",
+	"control-center",
+	"clipboard",
+	"File_manager",
+	"Screenshot",
+	"media",
+	"group:g1",
+	"ram",
+	"sysmon",
+	"Power"
+]
+
+# Widgets in the middle of the bar.
+center = [
+	"Overview",
+	"workspaces",
+	"wallpaper"
+]
+
+# Widgets at the end of the bar.
+end = [
+	"tray",
+	"notifications",
+	"network",
+	"output_volume",
+	"input_volume",
+	"battery",
+	"brightness",
+	"date",
+	"spacer_2",
+	"Close_Kill"
+]
+
+# Bar thickness in pixels.
+thickness = 28
+
+# Background opacity of the bar.
+background_opacity = 0.8
+
+# Cast the global surface shadow from the bar.
+shadow = false
+
+# Scale factor for text acoss all widgets on this bar;
+# Per-widget `font_scale` multiplies this.
+font_scale = 0.9
+
+# Carve inward corners on the side that touches the screen edge;
+# Requires the margin to the screen edge to be 0.
+concave_edge_corners = false
+
+# # Corner radius of the bar.
+radius = 0
+
+# Top left corner radius for the bar.
+radius_top_left = 0
+
+# Top right corner radius for the bar.
+radius_top_right = 0
+
+# Padding inside the bar content area.
+padding = 0
+
+# Shortens the bar from both ends along its length,
+# in pixels or as a percentage of the screen;
+# Set to 0 for a full-width or full-height bar.
+margin_ends = 0
+
+# Pixels an attached panel overlaps the bar edge to hide the seam.
+# Adjust if you see a line or gap.
+panel_overlap = true
+
+# Space between bar widgets.
+widget_spacing = 3
+
+# Wrap widgets in capsule backgrounds.
+capsule = true
+
+	# CPU monitoring capsule group.
+	[[bar.default.capsule_group]]
+	id = "g1"
+	members = [ "cpu", "temp" ]
+	enabled = true
+	opacity = 1.0
+	padding = 6.0
+	fill = "surface_container"
+	accordion = false
+	accordion_direction = "end"
