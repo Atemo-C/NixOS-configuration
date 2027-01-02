@@ -1,3 +1,6 @@
+# This module is imported in `/etc/nixos/hosts/r7-pc/components.nix`.
+# It configures a Toshiba DT01ACA100 (3.5" 1TB 7200RPM HDD).
+
 # https://blog.pankajraghav.com/2024/09/17/AUTOMOUNT.html
 # https://github.com/NixOS/nixpkgs/issues/74281
 # Thank you!

@@ -1,3 +1,6 @@
+# This module is imported in `/etc/nixos/hosts/r7-pc/components.nix`.
+# It configures an HGST HTS545050A7E680 (2.5" 500GB 5400RPM HDD from a dead PlayStation 4).
+
 # https://blog.pankajraghav.com/2024/09/17/AUTOMOUNT.html
 # https://github.com/NixOS/nixpkgs/issues/74281
 # Thank you!
