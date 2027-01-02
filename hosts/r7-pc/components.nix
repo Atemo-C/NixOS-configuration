@@ -16,8 +16,8 @@
 	./harmonia.nix
 
 	# Other optional storage devices in the system.
-	./storage/PS4-HDD.nix
-	./storage/1TB-HDD.nix
+	./storage/ps4-hdd.nix
+	./storage/1tb-hdd.nix
 
 	# Additional package groups to install.
 	../../programs/host-specific/3d.nix
