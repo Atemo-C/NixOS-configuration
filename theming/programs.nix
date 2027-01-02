@@ -112,6 +112,25 @@ in {
 				cursorSize=${toString theme.size}
 			'';
 
+			# Theming configuration for the Noctalia shell.
+			"theming/noctalia-shell.toml".text = ''
+				# Theme for the Noctalia shell.
+				# This file originates from `/etc/nixos/theming/programs.nix`.
+				# It is linked to `/etc/nixos/desktop/noctalia/shell/configuration/theme.toml`, then to here.
+				[theme]
+
+				# Use the Breeze community template.
+				community_palette = "Breeze"
+				source = "community"
+
+				# Use the pure black variant of the theme.
+				pure_black_dark = true
+
+					# Apply the theme to other programs.
+					[theme.templates]
+					builtin_ids = [ "luciole", "niri" ]
+			'';
+
 			# Cursor configuration for Niri.
 			"theming/niri-cursor.kdl".text = ''
 				// Cursor configuration.
@@ -201,6 +220,9 @@ in {
 
 		# Link Niri's cursor configuration file.
 		"L+ /etc/nixos/desktop/niri/configuration/cursor.kdl - - - - /etc/theming/niri-cursor.kdl"
+
+		# Link Noctalia's theming settings file.
+		"L+ /etc/nixos/desktop/noctalia/shell/configuration/theme.toml - - - - /etc/theming/noctalia-shell.toml"
 	];
 
 	# Set the fallback cursor theme.

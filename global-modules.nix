@@ -21,7 +21,7 @@
 	./desktop/noctalia/greeter.nix
 
 	# Noctalia desktop shell.
-	./desktop/noctalia/shell.nix
+	./desktop/noctalia/shell/shell.nix
 
 	# Module that lets the user define their GPU.
 	# For better and more tailored software support.

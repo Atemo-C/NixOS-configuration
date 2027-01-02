@@ -8,7 +8,7 @@ enabled = true
 tint_intensity = 0.0
 
 [bar.default]
-background_opacity = 0.7999999821186066
+background_opacity = 0.8
 capsule = true
 center = [ "Overview", "workspaces", "wallpaper" ]
 concave_edge_corners = false
@@ -24,7 +24,7 @@ end = [
     "spacer_2",
     "Close_Kill"
 ]
-font_scale = 0.9199999868869781
+font_scale = 0.92
 margin_ends = 0
 padding = 0
 panel_overlap = 0
@@ -104,136 +104,14 @@ transition_duration = 100
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
-widget_order = [
-    "lockscreen-login-box@DP-2",
-    "lockscreen-login-box@DP-1",
-    "lockscreen-login-box@WL-1",
-    "lockscreen-login-box@eDP-1"
-]
 
     [lockscreen_widgets.grid]
     cell_size = 16
     major_interval = 4
     visible = true
 
-    [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
-    box_height = 196.0
-    box_width = 810.0
-    cx = 960.0
-    cy = 898.0
-    output = "DP-1"
-    placement_height = 1080.0
-    placement_width = 1920.0
-    rotation = 0.0
-    type = "login_box"
-
-        [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
-        background_color = "surface_container"
-        background_opacity = 0.88
-        background_radius = 12.0
-        center_password_text = false
-        input_opacity = 1.0
-        input_radius = 6.0
-        layout = "regular"
-        show_caps_lock = true
-        show_keyboard_layout = true
-        show_login_button = true
-        show_media = true
-        show_media_controls = true
-        show_password_reveal = true
-        show_session_buttons = true
-        show_unlock_hint = true
-        show_weather = true
-
-    [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
-    box_height = 196.0
-    box_width = 720.0
-    cx = 840.0
-    cy = 873.0555419921875
-    output = "DP-2"
-    placement_height = 1050.0
-    placement_width = 1680.0
-    rotation = 0.0
-    type = "login_box"
-
-        [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
-        background_color = "surface_container"
-        background_opacity = 0.88
-        background_radius = 12.0
-        center_password_text = false
-        input_opacity = 1.0
-        input_radius = 6.0
-        layout = "regular"
-        show_caps_lock = true
-        show_keyboard_layout = true
-        show_login_button = true
-        show_media = true
-        show_media_controls = true
-        show_password_reveal = true
-        show_session_buttons = true
-        show_unlock_hint = true
-        show_weather = true
-
-    [lockscreen_widgets.widget."lockscreen-login-box@WL-1"]
-    box_height = 196.0
-    box_width = 810.0
-    cx = 960.0
-    cy = 869.0
-    output = "WL-1"
-    placement_height = 1051.0
-    placement_width = 1920.0
-    rotation = 0.0
-    type = "login_box"
-
-        [lockscreen_widgets.widget."lockscreen-login-box@WL-1".settings]
-        background_color = "surface_container"
-        background_opacity = 0.88
-        background_radius = 12.0
-        center_password_text = false
-        input_opacity = 1.0
-        input_radius = 6.0
-        layout = "regular"
-        show_caps_lock = true
-        show_keyboard_layout = true
-        show_login_button = true
-        show_media = true
-        show_media_controls = true
-        show_password_reveal = true
-        show_session_buttons = true
-        show_unlock_hint = true
-        show_weather = true
-
-    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
-    box_height = 196.0
-    box_width = 810.0
-    cx = 683.0
-    cy = 586.0
-    output = "eDP-1"
-    placement_height = 768.0
-    placement_width = 1366.0
-    rotation = 0.0
-    type = "login_box"
-
-        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_container"
-        background_opacity = 0.88
-        background_radius = 12.0
-        center_password_text = false
-        input_opacity = 1.0
-        input_radius = 6.0
-        layout = "regular"
-        show_caps_lock = true
-        show_keyboard_layout = true
-        show_login_button = true
-        show_media = true
-        show_media_controls = true
-        show_password_reveal = true
-        show_session_buttons = true
-        show_unlock_hint = true
-        show_weather = true
-
 [notification]
-background_opacity = 0.7999999821186066
+background_opacity = 0.8
 
 [osd]
 orientation = "horizontal"
@@ -249,7 +127,7 @@ polkit_agent = true
 telemetry_enabled = true
 
     [shell.animation]
-    speed = 1.5000000223517418
+    speed = 1.5
 
     [shell.greeter_sync]
     auto_sync = true
@@ -277,7 +155,7 @@ telemetry_enabled = true
     [shell.screenshot]
     confirm_region = true
     region_border_width = 0.0
-    region_dim_opacity = 0.4899999890476465
+    region_dim_opacity = 0.5
     remember_last_region = true
     save_to_file = false
 
@@ -340,32 +218,9 @@ telemetry_enabled = true
     [shell.shadow]
     direction = "center"
 
-[theme]
-community_palette = "Breeze"
-pure_black_dark = true
-source = "community"
-wallpaper_scheme = "m3-content"
-
     [theme.templates]
     builtin_ids = [ "luciole", "niri" ]
     enable_community_templates = false
-
-[wallpaper]
-directory = "~/Images/Wallpapers/Landscape"
-transition = [ "fade" ]
-transition_on_startup = true
-
-    [wallpaper.default]
-    path = "~/Images/Wallpapers/Landscape/Mikael Gustafsson/Among Trees.jxl"
-
-    [wallpaper.last]
-    path = "~/Images/Wallpapers/Landscape/Mikael Gustafsson/Among Trees.jxl"
-
-    [wallpaper.monitors.DP-1]
-    path = "~/Images/Wallpapers/Landscape/Mikael Gustafsson/Among Trees.jxl"
-
-    [wallpaper.monitors.DP-2]
-    path = "~/Images/Wallpapers/Landscape/Mikael Gustafsson/Among Trees.jxl"
 
 [weather]
 enabled = false
@@ -425,9 +280,9 @@ icon_color = "primary"
 [widget.media]
 hide_when_no_media = true
 max_length = 145
-peek = true
 show_progress = true
 title_scroll = "on_hover"
+peek = true
 
 [widget.network]
 show_label = false

@@ -18,7 +18,11 @@
 		systemd.enable = true;
 	};
 
-	# Link Noctalia's main configuration file to the user's home directory.
-	systemd.user.tmpfiles.users.${config.user.name}.rules = lib.optional config.programs.noctalia.enable
-	"L+ %h/.local/state/noctalia/settings.toml - - - - /etc/nixos/desktop/noctalia/shell-config.toml";
+	# Link the Noctalia shell's configuration files to the user's home directory.
+	systemd.user.tmpfiles.users.${config.user.name}.rules =
+	lib.optionals config.programs.noctalia.enable [
+		"L+ %h/.config/noctalia/general.toml - - - - /etc/nixos/desktop/noctalia/shell/configuration/general.toml"
+		"L+ %h/.config/noctalia/theme.toml - - - - /etc/nixos/desktop/noctalia/shell/configuration/theme.toml"
+		"L+ %h/.config/noctalia/host-settings.toml - - - - /etc/nixos/hosts/${config.networking.hostName}/noctalia.toml"
+	];
 }

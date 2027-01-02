@@ -13,4 +13,8 @@ include optional=true "output.kdl"
 include optional=true "startup.kdl"
 include optional=true "switch-events.kdl"
 include optional=true "window-rules.kdl"
-include optional=true "noctalia.kdl"
+
+
+
+
+include "noctalia.kdl"
