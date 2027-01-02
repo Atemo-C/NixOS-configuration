@@ -1,0 +1,13 @@
+# Host-specific settings for the Noctalia shell.
+# This file originates from `/etc/nixos/hosts/thinkpad-l510/noctalia.toml`.
+[wallpaper]
+directory = "~/Images/Wallpapers/Landscape/"
+
+	[wallpaper.default]
+	path = "~/Images/Wallpapers/Landscape/Mikael Gustafsson/Among Trees.jxl"
+
+	[wallpaper.last]
+	path = "~/Images/Wallpapers/Landscape/Mikael Gustafsson/Among Trees.jxl"
+
+	[wallpaper.monitors.eDP-1]
+	path = "~/Images/Wallpapers/Landscape/Mikael Gustafsson/Among Trees.jxl"

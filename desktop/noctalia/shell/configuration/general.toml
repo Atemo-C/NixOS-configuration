@@ -222,6 +222,11 @@ telemetry_enabled = true
     builtin_ids = [ "luciole", "niri" ]
     enable_community_templates = false
 
+[wallpaper]
+transition = [ "fade" ]
+transition_duration = 1000
+transition_on_startup = true
+
 [weather]
 enabled = false
 
